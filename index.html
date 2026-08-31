@@ -40,10 +40,10 @@ body{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:18px;lin
 #idbar .l3{font-size:16px;color:var(--cinza);line-height:1.15}
 .minibtn{border:2px solid var(--verde-esc);background:#fff;color:var(--verde-esc);border-radius:20px;
   padding:4px 12px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}
-#statusbar{position:sticky;top:0;z-index:75;background:#fff;padding:7px 12px;display:flex;gap:6px;
-  flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;border-bottom:3px solid var(--roxo);
-  box-shadow:0 2px 10px rgba(0,0,0,.18);scrollbar-width:thin}
-#statusbar .chip{flex:0 0 auto}
+#statusbar{position:sticky;top:0;z-index:75;background:#fff;padding:6px 12px;display:flex;gap:6px;
+  flex-wrap:wrap;row-gap:5px;border-bottom:3px solid var(--roxo);
+  box-shadow:0 2px 10px rgba(0,0,0,.18)}
+#statusbar .chip{flex:0 1 auto;max-width:46ch;overflow:hidden;text-overflow:ellipsis}
 .chip{font-size:16px;font-weight:800;padding:3px 10px;border-radius:14px;background:#EEF4F2;color:var(--cinza)}
 .chip.ver{background:var(--roxo);color:#fff}
 .chip.deg.cat{background:#EEF4F2;color:#4A5C64;border:2px solid #D3DEDB;font-weight:800;letter-spacing:0}
@@ -89,6 +89,7 @@ p{font-size:17px;line-height:1.55;margin-bottom:10px}
 .regras li{margin:0 0 7px 18px;font-size:16px;line-height:1.45}
 .campo{margin-bottom:14px}
 .campo label{display:block;font-size:16px;font-weight:800;color:var(--cinza);margin-bottom:5px}
+.campo input#inNum{width:118px;text-align:center;font-size:20px;font-weight:900}
 .campo input{width:100%;padding:13px;border:2px solid var(--borda);border-radius:12px;font-size:17px;font-family:inherit}
 .turmagrid{display:flex;gap:8px;flex-wrap:wrap}
 .turmabtn{min-width:74px;padding:11px 14px;border:2px solid;border-radius:12px;
@@ -137,9 +138,22 @@ p{font-size:17px;line-height:1.55;margin-bottom:10px}
 .trio button.t1{border-color:#E4C86A;color:#8A6D00}
 .trio button.t2{border-color:var(--roxo);color:var(--roxo)}
 .trio button.t3{border-color:#1F6F5C;color:#1F6F5C}
+.metodo{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.mt-item{background:#F2ECF9;border-left:5px solid var(--roxo);border-radius:0 11px 11px 0;
+  padding:10px 13px;font-size:16px;line-height:1.55}
+.mt-item b{color:var(--roxo);display:block;margin-bottom:2px;font-size:17px}
+.fechapainel{margin-top:14px;text-align:right}
+.fechapainel .btn{background:var(--roxo);padding:9px 22px}
+.btnpainel.visto{background:#E3F5DE;border-color:#3E8C2E;color:#1B6B08}
+.btnpainel.visto::after{content:" ✓"}
 .painel{display:none;border:2px solid var(--borda);border-radius:14px;padding:16px 18px;
   background:var(--creme);margin-top:8px}
 .painel.abre{display:block}
+.corlist{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.coritem{background:#17242B;color:#E8F0F2;border-radius:9px;padding:8px 12px;font-size:16px}
+.pir.duas{display:flex;flex-direction:column;gap:2px;padding:10px 14px}
+.pir.duas b{font-size:17px}
+.pir.duas span{font-size:16px;font-weight:600;opacity:.95}
 .pir{margin:0 auto 5px;color:#fff;border-radius:9px;padding:8px 12px;text-align:center;
   font-size:16px;font-weight:800;line-height:1.35}
 .pir.dpir{text-align:left;display:flex;flex-direction:column;gap:2px}
@@ -202,6 +216,13 @@ p{font-size:17px;line-height:1.55;margin-bottom:10px}
 .aba.on.livre{background:var(--roxo);color:#fff;border-color:var(--roxo)}
 .aba[disabled]{border-color:var(--borda);color:#B9C5C2;cursor:not-allowed}
 .aba.livre{border-color:var(--roxo);color:var(--roxo)}
+.btn.escondido{display:none}
+.btn.pronto{display:block;background:var(--verde-esc)}
+.relg{font-size:17px;color:#7A5C00;font-weight:900;background:#FFF3CD;border-radius:9px;
+  padding:7px 12px;margin:8px 0;text-align:center}
+
+.aba.lida{background:#E3F5DE;border-color:#3E8C2E;color:#1B6B08}
+.aba.lida::after{content:" ✓"}
 .pane{display:none;background:var(--creme);border-radius:12px;padding:14px 16px;
   font-size:17px;line-height:1.55;margin-bottom:10px}
 .pane.on{display:block}
@@ -220,6 +241,14 @@ p{font-size:17px;line-height:1.55;margin-bottom:10px}
 .gchip .glupa{font-size:15px}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:90;padding:20px;overflow-y:auto}
 .modal.abre{display:block}
+.ret-ops .btn.op1{background:#2E5C8A}
+.ret-ops .btn.op2{background:#2E6029}
+.ret-ops .btn.op3{background:#C79A18;color:#3B2200}
+.ret-ops .btn.op4{background:#B3001B}
+.ret-ops .btn{border:none;color:#fff;font-weight:900}
+.ret-p{font-size:17px;line-height:1.6;margin:8px 0 14px}
+.ret-ops{display:flex;flex-direction:column;gap:9px}
+.ret-ops .btn{width:100%;text-align:left}
 .caixa{background:#fff;max-width:660px;margin:34px auto;border-radius:16px;padding:22px}
 
 /* ---------- lista padrao FACA ---------- */
@@ -266,6 +295,9 @@ p{font-size:17px;line-height:1.55;margin-bottom:10px}
   font-size:17px;font-weight:800;line-height:1.5}
 .chamada.lib{background:#EAF6EC;border:2px solid #2E6029;color:#1B6B08}
 .chamada.falta{background:#FFF3CD;border:2px solid #C79A18;color:#7A5C00}
+@keyframes viraGente{0%{transform:scale(.4) rotate(-40deg);opacity:0}
+  55%{transform:scale(1.18) rotate(6deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+.chamada .ch-emo.vira{animation:viraGente 1s ease-out}
 .chamada .ch-emo{font-size:1.7em;line-height:1;flex:0 0 auto}
 .chamada .ch-emo.lua{animation:yaraOnda 4s ease-in-out infinite}
 .chamada span:not(.ch-emo):not(.ch-fim){flex:1}
@@ -274,6 +306,13 @@ p{font-size:17px;line-height:1.55;margin-bottom:10px}
 .cperso{display:flex;align-items:flex-start;gap:12px;background:#fff;border-left:6px solid;
   border-radius:0 14px 14px 0;padding:13px 16px;margin:12px 0;box-shadow:0 3px 12px rgba(0,0,0,.08)}
 /* cada personagem tem o seu par e o seu jeito de se mexer */
+.pav.vira-dir{transform:scaleX(-1)}
+.pav.vira-dir.voa{animation:anVoaDir 2s ease-in-out infinite}
+@keyframes anVoaDir{0%,100%{transform:scaleX(-1) translateY(0) rotate(6deg)}50%{transform:scaleX(-1) translateY(-9px) rotate(-6deg)}}
+.pav.vira-dir.anda{animation:anAndaDir 2.4s ease-in-out infinite}
+@keyframes anAndaDir{0%,100%{transform:scaleX(-1) translateX(0)}50%{transform:scaleX(-1) translateX(5px)}}
+.pav.vira-dir.boia{animation:anBoiaDir 2.6s ease-in-out infinite}
+@keyframes anBoiaDir{0%,100%{transform:scaleX(-1) translateY(0)}50%{transform:scaleX(-1) translateY(-5px)}}
 .pcena{display:inline-flex;align-items:flex-end;gap:2px;flex:0 0 auto}
 .pav{font-size:2.2em;line-height:1}
 .ppar{font-size:1.4em;line-height:1;opacity:.95}
@@ -308,6 +347,11 @@ p{font-size:17px;line-height:1.55;margin-bottom:10px}
   padding:7px 16px;border-radius:18px;font-weight:800;white-space:nowrap}
 .aba.aj:hover{border-color:#7FC4FF;color:#DCE9F7}
 .aba.aj.on{background:#7FC4FF;color:#0E1D2E;border-color:#7FC4FF}
+.bitconta{background:#12233A;border:2px solid #2C4E76;border-radius:11px;padding:9px 13px;
+  margin:6px 0 8px;font-size:16px;color:#DCE9F7;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.trilhaq{background:#1B3352;color:#7FE0A8;border:2px solid #2C4E76;border-radius:12px;
+  padding:2px 10px;font-weight:900;white-space:nowrap}
+.aba.aj.pede{animation:pulsaObrig 1.6s ease-in-out infinite;border-color:#C79A18}
 .aba.aj.fim{border-color:#5FBF4A;color:#BFE7B5}
 .aba.aj.on.fim{background:#7FC4FF;color:#0E1D2E}
 .fatia{display:flex;align-items:flex-start;gap:10px}
@@ -354,6 +398,9 @@ p{font-size:17px;line-height:1.55;margin-bottom:10px}
 .btnaj[disabled]{background:#33414F;color:#7E8B98;cursor:not-allowed}
 .btnaj.ok[disabled]{background:#33414F;color:#7E8B98}
 @keyframes pulsaObrig{0%,100%{box-shadow:0 0 0 0 rgba(199,154,24,.55)}50%{box-shadow:0 0 0 7px rgba(199,154,24,0)}}
+.tchip.jalido{background:#E3F5DE;border-bottom-color:#3E8C2E;color:#1B6B08}
+.tchip.jalido::after{content:" ✓";font-size:.85em}
+.aba.aj.lida{background:#E3F5DE;border-color:#3E8C2E;color:#1B6B08;opacity:.85}
 .tchip.obrig{background:#FFF3CD;border-bottom-color:#C79A18;color:#7A5C00;
   border-radius:7px;animation:pulsaObrig 1.6s ease-in-out infinite;font-weight:900}
 /* alternativa travada continua legível: muda a moldura, não o texto */
@@ -423,7 +470,8 @@ p{font-size:17px;line-height:1.55;margin-bottom:10px}
 .linhaaula{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:4px}
 .rotaula{font-size:16px;font-weight:800;color:var(--cinza);min-width:66px}
 .mk{width:15px;height:15px;border:2px solid var(--cinza);background:transparent;display:inline-block}
-.mk.circ{border-radius:50%} .mk.quad{border-radius:3px} .mk.los{transform:rotate(45deg);border-radius:2px}
+.mk.circ{border-radius:50%} .mk.quad{border-radius:3px} .mk.pausa{border-radius:6px;width:auto;padding:0 5px;font-size:13px;line-height:15px;border-style:dashed}
+.mk.los{transform:rotate(45deg);border-radius:2px}
 .mk.ok{background:var(--ok);border-color:var(--ok)}
 .mk.med{background:var(--d4);border-color:var(--d4)}
 .mk.no{background:var(--erro);border-color:var(--erro)}
@@ -455,9 +503,9 @@ p{font-size:17px;line-height:1.55;margin-bottom:10px}
 #avisoTC.abre{display:block}
 #avisoTC .cx{background:#fff;max-width:480px;margin:70px auto;border-radius:16px;padding:24px;text-align:center}
 .rodapever{text-align:center;font-size:16px;color:#fff;opacity:.85;padding:6px}
-#cronoBox{position:fixed;top:6px;right:10px;z-index:210;background:rgba(23,36,43,.9);color:#fff;
-  font-size:15px;font-weight:800;padding:5px 12px;border-radius:16px;letter-spacing:1px;
-  font-variant-numeric:tabular-nums;pointer-events:none}
+#cronoBox{order:99;margin-left:auto;background:#17242B;color:#fff;
+  font-size:16px;font-weight:800;padding:4px 13px;border-radius:16px;letter-spacing:1px;
+  font-variant-numeric:tabular-nums;align-self:center}
 .qref{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 4px}
 .qtag{font-size:13px;font-weight:900;letter-spacing:.8px;padding:3px 10px;border-radius:12px;color:#fff}
 .qtag.qba{background:#B3001B}
@@ -493,6 +541,26 @@ p{font-size:17px;line-height:1.55;margin-bottom:10px}
 .sc-oval{border-radius:50px;padding:3px 12px;font-weight:700;font-size:15px;color:#fff;
   box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
 .scwrap{background:#F0EEF6;border:2px solid #D8D2E6;border-radius:14px;padding:14px 16px;margin:12px 0}
+
+/* bordas · todo card com moldura visível, não só a barra lateral */
+.cverde{border:2px solid #BFD8CF;border-left:7px solid var(--verde-esc)}
+.cfala{border:2px solid #DCC9E6;border-left:7px solid var(--roxo)}
+.claranja{border:2px solid #E8D3A8;border-left:7px solid var(--laranja)}
+.cazul{border:2px solid #C3D6E8;border-left:7px solid var(--azul)}
+.croxo{border:2px solid #DCC9E6;border-left:7px solid var(--roxo)}
+.cardlat{border:2px solid var(--borda);border-top-width:5px}
+.cperso{border:2px solid var(--borda);border-left-width:7px}
+.campo input,.campo select{border:3px solid #C8B8E0;border-radius:12px}
+.campo input:focus{border-color:var(--roxo);outline:none}
+.alt{background:#F4F8FC;border:2px solid #C3D6E8}
+.alt:hover{background:#E8F1FB;border-color:var(--roxo)}
+.alt.certo{background:#EAF6EC;border-color:var(--ok)}
+.alt.errado{background:#FBEEEE;border-color:var(--erro)}
+.ctxparte{display:flex;gap:11px;align-items:flex-start;background:#fff;border:2px solid #BFD8CF;
+  border-left:7px solid var(--verde-esc);border-radius:0 12px 12px 0;padding:11px 14px;margin:0 0 8px}
+.ctxnum{flex:0 0 auto;background:var(--verde-esc);color:#fff;border-radius:9px;padding:2px 10px;
+  font-size:15px;font-weight:900;font-family:Consolas,monospace}
+.ctxtxt{flex:1;font-size:17px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -511,6 +579,7 @@ p{font-size:17px;line-height:1.55;margin-bottom:10px}
   <span class="chip nav" id="stNav"></span>
   <span class="chip" id="stHora">🕐 --:--</span>
   <span class="chip sai" id="stSaidas">👁️ Saídas: 0</span>
+  <div id="cronoBox"><span id="cronoTxt">00:00</span></div>
 </div>
 
 <div id="idbar">
@@ -536,12 +605,12 @@ p{font-size:17px;line-height:1.55;margin-bottom:10px}
 <div class="wrap" id="palco"></div>
 <div class="rodapever" id="rodapever"></div>
 
+<div class="modal" id="modalRet"><div class="caixa" id="caixaRet"></div></div>
 <div class="modal" id="modalG" onclick="fecharModal('modalG')">
   <div class="caixa" id="caixaG" onclick="event.stopPropagation()"></div></div>
 <div class="modal" id="modalL" onclick="fecharModal('modalL')">
   <div class="caixa" id="caixaL" onclick="event.stopPropagation()"></div></div>
 
-<div id="cronoBox"><span id="cronoTxt">00:00</span></div>
 <div id="rodape">
   <button id="rbVolta" onclick="voltarTela()">← Voltar</button>
   <button id="rbLista" onclick="abrirLista()">☰ Todas as telas</button>
@@ -554,7 +623,7 @@ p{font-size:17px;line-height:1.55;margin-bottom:10px}
 /* ==================== MODO ==================== */
 const MODO_TESTE = false;
 const UNIDADE = "Listas: lógica e magia na programação";
-const VERSAO = "V.10.43";
+const VERSAO = "V.10.83";
 /* ---- selo de conferência · dificulta adulterar o placar ---- */
 function hashTexto(s){
   let h=5381;
@@ -641,7 +710,7 @@ const BANCO = [
   {t:"dinâmica", d:"É quando as coisas mudam conforme o jogador age. Não é o mesmo que rápida."}],
  d4:{p:"A Duda disse que o jogo garante que as crianças reduzam o tempo de tela. A fala dela se sustenta?",
      ok:["O jogo reforça a mensagem, não garante","Reforçar a mensagem não é garantir nada","Ele é ambiente de mensagem, não garantia","A mensagem é reforçada, não é imposta"],
-     no:["Garante que reduzam o tempo de uso","Funciona como entretenimento e por isso","Substitui a atividade física da criança","O jogo tranca o celular sozinho na hora"],
+     no:["Garante que reduzam o tempo de uso","Funciona como entretenimento e por isso não muda o hábito de ninguém","Substitui a atividade física da criança","O jogo tranca o celular sozinho na hora"],
      ajuda:[["A pergunta é sobre a fala da Duda.", "Olhe a palavra garantir.", "Garantir quer dizer sempre."], ["Você precisa separar duas ideias.", "Uma é mostrar e convencer.", "A outra é obrigar."], ["É como uma placa de velocidade.", "Ela avisa o limite.", "Mas não segura o pé de ninguém."]]},
  d5:{p:"Nessa situação, qual é a vantagem de utilizar uma solução computacional para apoiar a conscientização sobre o uso excessivo de telas?",
      alts:["Desenvolver um jogo que funcione como entretenimento.","Garantir que as crianças reduzam o tempo de uso de telas.","Criar um ambiente imersivo e interativo que pode reforçar a mensagem de forma dinâmica.","Substituir atividades físicas e interações sociais por experiências digitais mais envolventes."],
@@ -1128,12 +1197,21 @@ const CINCO={
  QUANDO:"QUANDO isto muda o resultado",
  PORQUE:"POR QUE esta solução serve"
 };
+/* CFU · Checking for Understanding: seis categorias de verificação */
+const CFU_CAT={
+ 1:{n:"1 · Localizar evidência",d:"ele mostra onde a informação está, no texto ou no código"},
+ 2:{n:"2 · Nomear com precisão",d:"ele diz o nome exato do elemento, sem aproximação"},
+ 3:{n:"3 · Transferir",d:"ele leva a regra para um caso que ainda não viu"},
+ 4:{n:"4 · Analisar o erro",d:"ele examina um erro alheio e diz o que está errado"},
+ 5:{n:"5 · Justificar",d:"ele diz por que a resposta é aquela, não só qual é"},
+ 6:{n:"6 · Produzir",d:"ele escreve ou monta a resposta com as próprias palavras"}
+};
 const CFU={
- D01:{t:"Mostre-me",d:"o estudante aponta onde a informação está, em vez de dizer que entendeu"},
- D02:{t:"Certo é Certo",d:"vale o nome exato do elemento, não uma aproximação"},
- D03:{t:"Estique",d:"levar a mesma regra para um caso novo, que ele ainda não viu"},
- D04:{t:"Cultura do Erro",d:"trabalhar em cima do erro de um colega, sem constrangimento"},
- D05:{t:"Sem Escapatória",d:"não basta escolher: ele precisa dizer por quê"}
+ D01:{cat:1,cod:"C1.5",tec:10,t:"Mostre-me",d:"o estudante aponta onde a informação está, em vez de dizer que entendeu"},
+ D02:{cat:2,cod:"🔴 a confirmar",tec:null,t:"Certo é Certo",d:"vale o nome exato do elemento, não uma aproximação"},
+ D03:{cat:3,cod:"🔴 a confirmar",tec:null,t:"Estique",d:"levar a mesma regra para um caso novo, que ele ainda não viu"},
+ D04:{cat:4,cod:"C6.1",tec:12,t:"Cultura do Erro",d:"trabalhar em cima do erro de um colega, sem constrangimento"},
+ D05:{cat:5,cod:"🔴 a confirmar",tec:null,t:"Sem Escapatória",d:"não basta escolher: ele precisa dizer por quê"}
 };
 const MAPA_DEG={
  D01:{w:"ONDE",  polya:1},
@@ -1216,13 +1294,13 @@ function pintarPython(src){
   }).join("\n");
 }
 
-let RODADA=1;
+let RODADA=1, chamadaNum="", genero="";
 function chaveProg(){ return CHAVE+"_prog" }
 function salvarProgresso(){
   if(!estudante) return;
   try{
     localStorage.setItem(chaveProg(),JSON.stringify({
-      estudante:estudante,turma:turma,iTela:iTela,registro:registro,
+      estudante:estudante,turma:turma,chamada:chamadaNum,iTela:iTela,registro:registro,
       rodada:RODADA,saidas:saidasTC,quando:Date.now(),
       inicio:horaInicio?horaInicio.getTime():Date.now()
     }));
@@ -1234,7 +1312,8 @@ function lerProgresso(){
 function limparProgresso(){ try{ localStorage.removeItem(chaveProg()) }catch(e){} }
 function retomar(){
   const p=lerProgresso(); if(!p) return;
-  estudante=p.estudante; turma=p.turma; registro=p.registro||{};
+  estudante=p.estudante; turma=p.turma; chamadaNum=p.chamada||"";
+  genero=generoDoNome(estudante); registro=p.registro||{};
   RODADA=p.rodada||1; saidasTC=p.saidas||0;
   horaInicio=new Date(p.inicio||Date.now());
   iTela=p.iTela||0; tentAtual=1;
@@ -1242,6 +1321,9 @@ function retomar(){
 }
 function comecarDoZero(){
   limparProgresso();
+  LIDOS={}; EXIG_CACHE={};
+  try{ localStorage.removeItem(CHAVE+"_glos") }catch(e){}
+  render();
   const p=document.getElementById("retomada"); if(p) p.remove();
 }
 function lerDados(){try{return JSON.parse(localStorage.getItem(CHAVE))||{}}catch(e){return {}}}
@@ -1277,12 +1359,17 @@ function montarRoteiro(){
   roteiro=[{t:"abertura"},{t:"conviv"}];
   let n=0,aulaAtual="";
   BANCO.forEach(function(q,qi){
-    if(q.aula!==aulaAtual){aulaAtual=q.aula;roteiro.push({t:"capa",aula:q.aula})}
+    if(q.aula!==aulaAtual){
+      // fecha a aula anterior com a pausa
+      if(aulaAtual) roteiro.push({t:"pausa",aula:aulaAtual});
+      aulaAtual=q.aula;roteiro.push({t:"capa",aula:q.aula});
+    }
     degrausDe(q).forEach(function(d){
       n++;roteiro.push({t:"perg",qi:qi,deg:d,n:n,aula:q.aula});
       if(n%CHECKPOINT===0) roteiro.push({t:"chk",marco:n,aula:q.aula});
     });
   });
+  if(aulaAtual) roteiro.push({t:"pausa",aula:aulaAtual});
   roteiro.push({t:"final"});
   totalPerguntas=n;
 }
@@ -1296,9 +1383,10 @@ function degrauDaTela(r){
 }
 function rotuloTela(r){
   if(!r) return "—";
-  if(r.t==="abertura") return "identificação";
+  if(r.t==="abertura") return "Escolha a turma, escreva o seu número de chamada e o seu nome. Depois clique em Começar, aqui embaixo.";
   if(r.t==="conviv") return "o combinado";
   if(r.t==="capa") return nomeAula(r.aula);
+  if(r.t==="pausa") return "pausa · "+nomeAula(r.aula);
   if(r.t==="chk") return "placar parcial";
   if(r.t==="final") return "placar final";
   return "pergunta "+r.n+" de "+totalPerguntas;
@@ -1306,13 +1394,14 @@ function rotuloTela(r){
 
 /* ==================== TRAVA REAL ==================== */
 function podeAvancar(){
-  // o modo teste libera a NAVEGAÇÃO pela lista, não as travas de dentro da tela
-  if(MODO_TESTE && roteiro[iTela] && roteiro[iTela].t!=="abertura"
-     && roteiro[iTela].t!=="conviv") return true;
+  // o modo teste libera a NAVEGAÇÃO pela lista, e nada mais:
+  // dentro da tela valem as mesmas travas da versão do estudante
   const r=roteiro[iTela];
   if(!r) return false;
-  if(r.t==="abertura") return !!(document.getElementById("inNome")&&
-        document.getElementById("inNome").value.trim())&&!!turma;
+  if(r.t==="abertura"){
+    const n=document.getElementById("inNome"), c=document.getElementById("inNum");
+    return !!turma && !!(c&&c.value.trim()) && !!(n&&n.value.trim());
+  }
   if(r.t==="conviv") return acordoOk;
   if(r.t==="perg") return !!registro[r.n];
   return true;
@@ -1328,13 +1417,15 @@ function motivoTrava(){
 function chamadaHTML(){
   const bt=(roteiro[iTela].t==="abertura"?"Começar":"Próximo");
   if(podeAvancar()){
-    return '<div class="chamada lib"><span class="ch-emo">🐺</span>'+
-      '<span class="ch-emo">🌘</span><span>'+escolheFala(FALA_SEGUE,iTela)+
+    const C=elencoDaTela().caminho;
+    return '<div class="chamada lib"><span class="ch-emo vira">'+C.livre+'</span>'+
+      '<span class="ch-emo lua">'+C.luaL+'</span><span>'+escolheFala(C.falas,iTela)+
       ' Clique em <b>'+bt+' →</b> na barra de baixo.</span>'+
       '<span class="ch-fim">✅</span></div>';
   }
-  return '<div class="chamada falta"><span class="ch-emo">🐺</span>'+
-    '<span class="ch-emo lua">🌕</span><span>'+motivoTrava()+'</span>'+
+  const C2=elencoDaTela().caminho;
+  return '<div class="chamada falta"><span class="ch-emo">'+C2.trava+'</span>'+
+    '<span class="ch-emo lua">'+C2.luaT+'</span><span>'+motivoTrava()+'</span>'+
     '<span class="ch-fim">🔒</span></div>';
 }
 function pintarRodape(){
@@ -1356,6 +1447,7 @@ function pintarRodape(){
 function formaDe(r){
   if(r.t==="conviv") return {s:"▲",c:"#8E2B2B"};
   if(r.t==="capa")   return {s:"■",c:corAula(r.aula)};
+  if(r.t==="pausa")  return {s:"▶",c:"#7B2D8E"};
   if(r.t==="chk"||r.t==="final") return {s:"★",c:"#D89E00"};
   if(r.t==="abertura") return {s:"■",c:"#7B2D8E"};
   const d=degrauDaTela(r);
@@ -1436,6 +1528,7 @@ function abrirLista(){
       if(BANCO[r.qi].codigo) pil+='<span class="pill" style="border-color:#1E2B33;color:#1E2B33">▣ tem código</span>';
       if(r.deg!=="d3"&&BANCO[r.qi].fala) pil+='<span class="pill" style="border-color:var(--roxo);color:var(--roxo)">❝ fala do colega</span>';
       pil+='<span class="pill" style="border-color:#E4C86A;color:#8A6D00">📖 tem pastilha</span>';
+    } else if(r.t==="pausa"){ pil='<span class="pill cat">🎮 jogo da pausa</span>';
     } else if(r.t==="capa"){ pil='<span class="pill cat">capa da aula</span>';
     } else if(r.t==="conviv"){ pil='<span class="pill cat">o combinado</span>';
     } else if(r.t==="abertura"){ pil='<span class="pill cat">identificação</span>';
@@ -1492,11 +1585,29 @@ function desenharTrilha(){
          (reg?(' · acertou na tentativa '+reg.tent):' · ainda não respondida')+'" '+
          (MODO_TESTE?'onclick="pular('+roteiro.indexOf(r)+')"':'')+'></span>';
     });
+    // a pausa fecha a linha da aula, com o desenho do jogo
+    const pa=roteiro.filter(function(r){return r.t==="pausa"&&r.aula===a.id})[0];
+    if(pa){
+      const aquiP=(atual.t==="pausa"&&atual.aula===a.id);
+      const passou=(roteiro.indexOf(pa)<iTela);
+      h+='<span class="mk pausa'+(aquiP?" aqui":"")+(MODO_TESTE?" clic":"")+'" '+
+         'style="'+(passou?"background:#7B2D8E;":"background:transparent;")+
+         'border-color:#7B2D8E" title="pausa · jogo do fim da aula" '+
+         (MODO_TESTE?'onclick="pular('+roteiro.indexOf(pa)+')"':'')+'>🎮</span>';
+    }
     h+='</div>';
   });
   bar.innerHTML=h;
 }
 
+/* o que cada NAV cobra nas alternativas erradas */
+const NAV_COBRA={
+  "D01":"fantasiosa · absurda, impossível de acontecer",
+  "D02":"exagerada · plausível, mas fora de escala",
+  "D03":"plausível · o erro que a turma comete",
+  "D04":"técnica · o que quebra de verdade no código",
+  "D05":"oficial · o distrator que a prova usa"
+};
 function atualizarStatus(){
   const v=document.getElementById("stVer"); if(v) v.textContent=VERSAO;
   const bz=document.getElementById("btZerar"); if(bz&&MODO_TESTE) bz.style.display="";
@@ -1508,13 +1619,15 @@ function atualizarStatus(){
       const q=BANCO[r.qi], nv=NAV_DEG[DEGRAUS[r.deg].cod];
       ct.textContent="tema "+q.ordem+"/"+BANCO.length;
       ct.title="tema "+q.ordem+" de "+BANCO.length; ct.style.display="";
-      if(nv){ cn.textContent=nv.emo+" "+nv.n;
-              cn.title=nv.n+" · "+nv.nome;
+      const cobra=NAV_COBRA[DEGRAUS[r.deg].cod]||"";
+      if(nv){ cn.textContent=DEGRAUS[r.deg].cod+" · "+DEGRAUS[r.deg].nome;
+              cn.title=DEGRAUS[r.deg].cod+" · "+DEGRAUS[r.deg].nome+" · "+DEGRAUS[r.deg].w5;
               cn.style.borderColor=nv.cor; cn.style.color=nv.cor; cn.style.display="" }
       else cn.style.display="none";
     } else { ct.style.display="none"; cn.style.display="none" }
   }
-  document.getElementById("stNome").textContent="Estudante: "+(estudante||"—");
+  document.getElementById("stNome").textContent=
+    "Estudante: "+(chamadaNum?("nº "+chamadaNum+" · "):"")+(estudante||"—");
   document.getElementById("stTurma").textContent="Turma: "+(turma||"—");
   document.getElementById("stTent").textContent="Tentativa "+tentAtual;
   document.getElementById("stTela").textContent="Tela "+(iTela+1)+" de "+roteiro.length;
@@ -1523,7 +1636,9 @@ function atualizarStatus(){
   const CAT={abertura:"identificação",conviv:"o combinado",capa:"capa da aula",
              chk:"placar parcial",final:"placar final"};
   if(r&&r.t==="perg"){
-    cd.textContent=DEGRAUS[r.deg].cod+" · "+DEGRAUS[r.deg].nome;
+    const nvd=NAV_DEG[DEGRAUS[r.deg].cod];
+    cd.textContent=(nvd?nvd.emo+" "+nvd.n:DEGRAUS[r.deg].cod)+" · "+
+                   (NAV_COBRA[DEGRAUS[r.deg].cod]||"");
     cd.classList.remove("cat"); cd.style.display="";
   } else {
     cd.textContent=(r&&CAT[r.t])?CAT[r.t]:"";
@@ -1542,10 +1657,12 @@ function n2(x){return x.toFixed(2).replace(".",",")}
 /* ==================== RENDER ==================== */
 function render(){
   const r=roteiro[iTela];
-  salvarProgresso();if(!r)return;
+  salvarProgresso();
+  if(RENDER_ULT!==iTela){ EXIG_CACHE={}; RENDER_ULT=iTela }if(!r)return;
   if(r.t==="abertura") telaAbertura();
   else if(r.t==="conviv") telaConvivencia();
   else if(r.t==="capa") telaCapa(r);
+  else if(r.t==="pausa") telaPausa(r);
   else if(r.t==="perg") telaPergunta(r);
   else if(r.t==="chk") telaCheckpoint(r);
   else if(r.t==="final") telaFinal();
@@ -1567,15 +1684,96 @@ function cardR(cor,emo,tit,txt){
          '<div class="cardr-t" style="color:'+cor+'"><span>'+emo+'</span>'+tit+'</div>'+
          '<div class="cardr-x">'+txt+'</div></div>';
 }
+let PODE_GUARDAR=true;
+try{ localStorage.setItem("__t","1"); localStorage.removeItem("__t") }catch(e){ PODE_GUARDAR=false }
+function avisoSemMemoria(){
+  if(PODE_GUARDAR) return "";
+  return '<div class="retom" style="border-color:#B3001B;background:#FBEEEE">'+
+    '<div class="retom-t" style="color:#B3001B">⚠️ Este navegador não está guardando nada</div>'+
+    '<p>Abrindo o arquivo direto da pasta, alguns navegadores bloqueiam a memória. '+
+    'Sem ela não dá para retomar de onde parou nem lembrar as palavras já lidas. '+
+    'Use o endereço publicado da revisão, em vez do arquivo baixado.</p></div>';
+}
+function abrirRetomada(){
+  const p=lerProgresso();
+  const lidas=Object.keys(LIDOS||{}).length;
+  const respondidas=(p&&p.registro)?Object.keys(p.registro).length:0;
+  if(!respondidas && !lidas) return;
+  const m=document.getElementById("modalRet");
+  const c=document.getElementById("caixaRet");
+  const capa=(p&&p.iTela!=null)?ultimaCapaAntes(p.iTela):-1;
+  const nomeAula=(capa>=0)?nomeDaAula(roteiro[capa].aula):"a primeira aula";
+  c.innerHTML='<div class="gcab"><span class="yara">🔁</span>'+
+    '<span class="ynome" style="color:#6B4B9C">JÁ COMEÇOU</span></div>'+
+    '<h2>Este computador já tem uma revisão em andamento</h2>'+
+    (p? '<p class="ret-p">Turma <b>'+p.turma+'</b> · nº <b>'+(p.chamada||"—")+
+        '</b> · <b>'+p.estudante+'</b><br>Parou na tela <b>'+((p.iTela||0)+1)+
+        '</b>, com <b>'+respondidas+'</b> perguntas respondidas e <b>'+lidas+
+        '</b> palavras do glossário lidas.</p>'
+      : '<p class="ret-p">Encontrei <b>'+lidas+'</b> palavras do glossário lidas aqui, '+
+        'mas nenhuma pergunta respondida.</p>')+
+    '<div class="ret-ops">'+
+    (p? '<button class="btn op1" onclick="retomar();fecharModal(\'modalRet\')">1 · Continuar de onde parei</button>'+
+        '<button class="btn op2" onclick="reiniciarAula();fecharModal(\'modalRet\')">2 · Recomeçar '+nomeAula+'</button>'
+      : '')+
+    '<button class="btn op3" onclick="reiniciarTudo();fecharModal(\'modalRet\')">3 · Recomeçar da primeira aula</button>'+
+    '<button class="btn op4" onclick="comecarDoZero();fecharModal(\'modalRet\')">4 · '+
+    (p&&p.estudante? 'Esse «'+p.estudante+'» não sou eu' : 'Não sou eu')+' · vou me identificar</button>'+
+    '</div>';
+  m.classList.add("abre");
+}
+function ultimaCapaAntes(i){
+  for(let k=Math.min(i,roteiro.length-1);k>=0;k--) if(roteiro[k].t==="capa") return k;
+  return -1;
+}
+function nomeDaAula(id){
+  const a=AULAS.filter(function(x){return x.id===id})[0];
+  return a? a.nome : "a aula";
+}
+function reiniciarAula(){
+  const p=lerProgresso(); if(!p) return;
+  estudante=p.estudante; turma=p.turma; chamadaNum=p.chamada||"";
+  genero=generoDoNome(estudante); registro=p.registro||{}; RODADA=(p.rodada||1);
+  const capa=ultimaCapaAntes(p.iTela||0);
+  const id=(capa>=0)?roteiro[capa].aula:null;
+  if(id) roteiro.forEach(function(x){ if(x.t==="perg"&&x.aula===id) delete registro[x.n] });
+  tentAtual=1; AJ={trilha:null,pos:0,fim:false,lidas:[]}; EXIG_CACHE={};
+  iTela=(capa>=0)?capa:roteiro.findIndex(function(x){return x.t==="capa"});
+  salvarProgresso(); render();
+}
+function reiniciarTudo(){
+  const p=lerProgresso();
+  if(p){ estudante=p.estudante; turma=p.turma; chamadaNum=p.chamada||"";
+         genero=generoDoNome(estudante); }
+  registro={}; tentAtual=1; RODADA=1; AJ={trilha:null,pos:0,fim:false,lidas:[]}; EXIG_CACHE={};
+  iTela=roteiro.findIndex(function(x){return x.t==="capa"});
+  if(iTela<0) iTela=0;
+  salvarProgresso(); render();
+}
 function cardRetomada(){
   const p=lerProgresso();
-  if(!p||!p.registro||Object.keys(p.registro).length===0) return "";
-  const n=Object.keys(p.registro).length;
+  const lidas=Object.keys(LIDOS||{}).length;
+  const respondidas=(p&&p.registro)?Object.keys(p.registro).length:0;
+  // o card aparece se houver QUALQUER rastro: respostas ou palavras já lidas
+  if(!respondidas && !lidas) return "";
+  if(!p){
+    return '<div class="retom" id="retomada">'+
+      '<div class="retom-t">🔁 Este computador já foi usado nesta revisão</div>'+
+      '<p>Encontrei <b>'+lidas+'</b> palavra'+(lidas>1?'s':'')+' do glossário já lida'+
+      (lidas>1?'s':'')+' aqui, mas nenhuma pergunta respondida. '+
+      'Se você não é a mesma pessoa, comece do zero.</p>'+
+      '<div class="retom-bs">'+
+      '<button class="btn zero" onclick="comecarDoZero()">Começar do zero</button>'+
+      '</div></div>';
+  }
+  const n=respondidas;
   const tela=(p.iTela||0)+1;
   return '<div class="retom" id="retomada">'+
     '<div class="retom-t">🔁 Você já tinha começado</div>'+
-    '<p>Encontrei uma revisão em andamento neste computador: <b>'+p.estudante+'</b>, turma <b>'+
-    p.turma+'</b>, na tela <b>'+tela+'</b>, com <b>'+n+'</b> perguntas já respondidas.</p>'+
+    '<p>Encontrei uma revisão em andamento neste computador: turma <b>'+p.turma+
+    '</b>, nº <b>'+(p.chamada||'—')+'</b>, <b>'+p.estudante+
+    '</b>, na tela <b>'+tela+'</b>, com <b>'+n+'</b> perguntas já respondidas e <b>'+
+    lidas+'</b> palavras do glossário lidas.</p>'+
     '<div class="retom-bs">'+
     '<button class="btn" onclick="retomar()">Continuar de onde parei</button>'+
     '<button class="btn zero" onclick="comecarDoZero()">Começar do zero</button>'+
@@ -1600,9 +1798,13 @@ function telaAbertura(){
   'Cada tema é quebrado em <b>'+DEGRAUS_EM_USO.length+' degraus</b>: '+nomes.join(" ")+'. '+
   'São <b>'+totalDoBanco()+' perguntas</b> no total.</p>'+
   TXT_ORIGEM()+
-  '<div class="campo"><label for="inNome">Seu nome completo</label>'+
+  '<div class="campo"><label>1 · Sua turma</label><div class="turmagrid">'+botoesTurma()+'</div></div>'+
+  '<div class="campo"><label for="inNum">2 · Seu número de chamada</label>'+
+  '<input id="inNum" type="number" min="1" max="60" inputmode="numeric" placeholder="Ex.: 12" '+
+  'autocomplete="off" oninput="nomeDigitado()"></div>'+
+  '<div class="campo"><label for="inNome">3 · Seu nome completo</label>'+
   '<input id="inNome" type="text" placeholder="Digite seu nome" autocomplete="off" oninput="nomeDigitado()"></div>'+
-  '<div class="campo"><label>Sua turma</label><div class="turmagrid">'+botoesTurma()+'</div></div>'+
+
   '<div class="cards">'+
   cardR("#7B2D8E","🧭","Como você anda","Só existe um caminho: o botão da barra de baixo. Voltar e refazer não dá, e a lista completa abre no fim.")+
   cardR("#F0C419","📶","Como cada tema é quebrado","Cada tema vira "+DEGRAUS_EM_USO.length+" perguntas, uma por degrau. O degrau da tela aparece sempre no topo, em letra grande.")+
@@ -1611,7 +1813,7 @@ function telaAbertura(){
   cardR("#2E5C8A","📖","As pastilhas","Toda palavra difícil tem pastilha, e ela abre em abas: você lê todas antes de fechar. A palavra principal da pergunta fica dourada e precisa ser lida ANTES de responder. A cada erro, o BIT libera até duas palavras novas para ler.")+
   cardR("#D32F2F","🏁","O placar","A cada "+CHECKPOINT+" perguntas aparece um placar parcial. No fim vem o placar completo, com o código de conferência.")+
   '</div>'+
-  cardRetomada()+
+  avisoSemMemoria()+
   legendaPastilhas()+
   cardPremiacao(null)+
   '<div id="chamada"></div></div>';
@@ -1638,7 +1840,34 @@ function atualizarChamada(){
 function nomeDigitado(){
   const c=document.getElementById("inNome");
   estudante=c?c.value.trim():"";
+  const cn=document.getElementById("inNum");
+  chamadaNum=cn?cn.value.trim():"";
+  genero=generoDoNome(estudante);
   atualizarStatus();pintarRodape();atualizarChamada();
+}
+/* o tratamento vem do nome, não de uma pergunta ao estudante */
+const NOMES_M_COM_A=["luca","noa","josue","jonas","elias","tobias","matias","isaias",
+  "nicolas","thomas","lucas","juca","cauã","caua","joshua","aquila","zaqueu"];
+const NOMES_F_SEM_A=["beatriz","isis","ines","iris","raquel","rute","ester","abigail",
+  "jaqueline","caroline","evelin","kelvin","nicole","michele","daniele","gabriele",
+  "raquel","noemi","ruth","judite","sol","mel","liz","lis","alice","denise","elis",
+  "cristiane","luciane","vivian","miriam","doris","carmen","helen","karen","jasmin"];
+function generoDoNome(nome){
+  const p=String(nome||"").trim().toLowerCase().split(/\s+/)[0]
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  if(!p) return "";
+  if(NOMES_M_COM_A.indexOf(p)>=0) return "M";
+  if(NOMES_F_SEM_A.indexOf(p)>=0) return "F";
+  if(/a$/.test(p)) return "F";
+  if(/(ana|ele|ine|ete|ita|iza|isa)$/.test(p)) return "F";
+  return "M";
+}
+function escolherGenero(g){
+  genero=g;
+  document.querySelectorAll('.btnturma[data-g]').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-g')===g);
+  });
+  atualizarChamada(); salvarProgresso();
 }
 function escolherTurma(l){turma="7º"+l;marcarTurma();atualizarStatus();pintarRodape();atualizarChamada()}
 
@@ -1649,7 +1878,7 @@ function telaConvivencia(){
   '<h2 style="color:var(--conv)">Antes de começar · o celular</h2>'+
   '<div class="kcapa"><div class="kfig">'+SVG_CELULAR+'</div>'+
   '<div class="ktxt"><b>Antes de começar · o celular</b>'+
-  '<span>Trinta segundos.<br>Depois você entra na atividade.</span></div></div>'+
+  '<span>Trinta segundos.<br>Depois você entra na revisão.</span></div></div>'+
   '<p><b>Celular guardado.</b> Duas leis mudaram o uso de celular na escola: a federal '+
   '<b>15.100/2025</b>, que vale no Brasil inteiro, e a estadual <b>18.058/2024</b>, que vale em São Paulo.</p>'+
   '<p><b>O computador desta aula é diferente.</b> Ele foi pedido pelo professor, para a atividade. '+
@@ -1670,6 +1899,26 @@ function checarAcordo(){
 }
 
 /* ==================== CAPA ==================== */
+function telaPausa(r){
+  const nome=nomeAula(r.aula), cor=corAula(r.aula);
+  const daAula=roteiro.filter(function(x){return x.t==="perg"&&x.aula===r.aula});
+  const ac=daAula.filter(function(x){return registro[x.n]&&registro[x.n].tent===1}).length;
+  document.getElementById("palco").innerHTML=
+   '<div class="card"><div class="capa-top" style="background:'+cor+'">'+
+   '<div class="capa-k">PAUSA</div><h2>'+nome+' · fim da aula</h2></div>'+
+   balaoPersona(P_LUA,"Você fechou esta aula com "+ac+" de "+daAula.length+
+     " acertos de primeira. Respire um pouco antes de seguir.")+
+   '<div class="jogobox" id="jogoBox">'+
+     '<div class="jogo-vazio">'+
+       '<div class="jv-emo">🎮 🕹️</div>'+
+       '<div class="jv-t">Jogo da pausa</div>'+
+       '<div class="jv-p">Aqui entra um jogo rápido de digitação ou de teclas de atalho, '+
+       'de até um minuto. Ele não vale nota: serve para descansar e treinar a mão.</div>'+
+       '<div class="jv-n">🔧 espaço reservado · o jogo ainda não foi encaixado</div>'+
+     '</div>'+
+   '</div>'+
+   '<div id="chamada"></div></div>';
+}
 function telaCapa(r){
   const qs=BANCO.filter(function(q){return q.aula===r.aula});
   const a=AULAS.filter(function(x){return x.id===r.aula})[0]||{};
@@ -1698,7 +1947,11 @@ function telaCapa(r){
 }
 
 /* ==================== TRES CARTOES ==================== */
+let PAINEL_VISTO={};
 function painel(id){
+  PAINEL_VISTO[id]=true;
+  const bt=document.querySelector('.btnpainel[data-p="'+id+'"]');
+  if(bt) bt.classList.add("visto");
   ["p1","p2","p3"].forEach(function(x){
     const o=document.getElementById(x);if(!o)return;
     if(x===id) o.classList.toggle("abre"); else o.classList.remove("abre");
@@ -1709,16 +1962,31 @@ function cartoes(q,r){
   const nav=(r.deg==="d5")?NAV_OFICIAL:NAV_DERIVADA;
   const par=ESCADA_D.filter(function(x){return x.cod===d.cod})[0];
   let h='<div class="trio">'+
-    '<button class="t1" onclick="painel(\'p1\')">🔍 PARA SABER MAIS</button>'+
-    '<button class="t2" onclick="painel(\'p2\')">🎓 POR TRÁS DA PERGUNTA</button>'+
-    '<button class="t3" onclick="painel(\'p3\')">🌎 ALÉM DA AULA</button></div>';
+    '<button class="t1 btnpainel'+(PAINEL_VISTO.p1?" visto":"")+'" data-p="p1" onclick="painel(\'p1\')">🔍 PARA SABER MAIS</button>'+
+    '<button class="t2 btnpainel'+(PAINEL_VISTO.p2?" visto":"")+'" data-p="p2" onclick="painel(\'p2\')">🎓 POR TRÁS DA PERGUNTA</button>'+
+    '<button class="t3 btnpainel'+(PAINEL_VISTO.p3?" visto":"")+'" data-p="p3" onclick="painel(\'p3\')">🌎 ALÉM DA AULA</button></div>';
 
-  h+='<div class="painel" id="p1"><h3>Termos desta pergunta</h3><div>'+
-     q.glossario.map(function(g,i){return '<span class="gchip" onclick="abrirG('+BANCO.indexOf(q)+','+i+')">📖 '+g.t+'</span>'}).join("")+
-     '</div>';
-  if(q.codigo) h+='<h3 style="margin-top:14px">As cores do código</h3><p style="font-size:16px">'+
-     'Comando do Python em vermelho · texto entre aspas em azul-claro · número em amarelo · '+
-     'nome de função em roxo. A cor separa o que o Python entende do que é só texto escrito por você.</p>';
+  h+='<div class="painel" id="p1"><h3>🧠 As palavras do método</h3>'+
+     '<p style="font-size:16px;color:var(--cinza)">Os termos do conteúdo estão nas pastilhas '+
+     'douradas do texto e no card do glossário, ao lado. Aqui ficam as palavras que explicam '+
+     '<b>como</b> esta revisão trabalha.</p>'+
+     '<div>'+GLOS_METODO.map(function(g,i){
+       return '<span class="gchip" onclick="abrirMetodo('+i+')">🧠 '+g.t+'</span>' }).join("")+'</div>'+
+     '<h3 style="margin-top:16px">📖 Glossário completo desta pergunta</h3>'+
+     '<p style="font-size:16px;color:var(--cinza)">Aqui cada palavra abre com as cinco abas, '+
+     'inclusive a comparação. No texto da questão ela abre com três.</p>'+
+     '<div>'+q.glossario.map(function(g,i){
+       return '<span class="gchip" onclick="abrirGlosCompleto('+BANCO.indexOf(q)+','+i+')">📖 '+
+              g.t+'</span>' }).join("")+'</div>';
+  if(q.codigo) h+='<h3 style="margin-top:14px">As cores do código</h3>'+
+     '<div class="corlist">'+
+     '<div class="coritem">✔ <b style="color:#FF7B72">COMANDO DO PYTHON</b> · em vermelho</div>'+
+     '<div class="coritem">✔ <b style="color:#A5D6FF">&quot;TEXTO ENTRE ASPAS&quot;</b> · em azul-claro</div>'+
+     '<div class="coritem">✔ <b style="color:#F2CC60">NÚMERO</b> · em amarelo</div>'+
+     '<div class="coritem">✔ <b style="color:#D2A8FF">NOME DE FUNÇÃO</b> · em roxo</div>'+
+     '</div>'+
+     '<p style="font-size:16px">A cor separa o que o Python entende do que é só texto escrito por você.</p>';
+  h+='<div class="fechapainel"><button class="btn" onclick="painel(\'p1\')">Fechar ✓</button></div>';
   h+='</div>';
 
   h+='<div class="painel" id="p2"><h3>Onde esta pergunta está na escada</h3><div class="regua">';
@@ -1732,6 +2000,7 @@ function cartoes(q,r){
        '<b>'+e.cod+' '+e.nome+'</b><span class="pdesc">'+e.o+'</span>'+
        '<span class="ppar">= '+e.b+' '+BLOOM_NOME[e.b]+'</span></div>';
   });
+  h+='<div class="fechapainel"><button class="btn" onclick="painel(\'p2\')">Fechar ✓</button></div>';
   h+='</div>';
   h+='<p style="font-size:16px"><b>Você está em '+d.cod+' '+d.nome+'. Na escala de Bloom isso equivale a '+
      par.b+' '+BLOOM_NOME[par.b]+'. São duas réguas diferentes para a mesma pergunta.</b></p>';
@@ -1754,11 +2023,17 @@ function cartoes(q,r){
        nvd.n+'</b> · '+nvd.nome+'</div>'+
        '<p style="font-size:16px">Como são as alternativas erradas aqui: '+nvd.err+'. '+
        'Em todos os degraus elas continuam ligadas às alternativas da questão oficial.</p>';
-    h+='<h3 style="margin-top:14px">Técnica de verificação (CFU)</h3>'+
-       '<div class="pir" style="background:#1F6F5C;width:100%;text-align:left"><b>'+cfu.t+'</b> · '+
-       cfu.d+'</div>'+
-       '<p style="font-size:16px">Técnica do repertório de Doug Lemov, do livro Aula Nota 10, '+
-       'usada aqui para conferir a compreensão sem depender de o estudante dizer que entendeu.</p>';
+    const cat=CFU_CAT[cfu.cat];
+    h+='<h3 style="margin-top:14px">Verificação da compreensão · CFU</h3>'+
+       '<div class="pir duas" style="background:#1F6F5C;width:100%;text-align:left">'+
+       '<b>'+cfu.cod+' · '+cat.n.replace(/^\d+ · /,"")+'</b><span>'+cat.d+'</span></div>'+
+       '<p style="font-size:16px">CFU vem de <i>Checking for Understanding</i>: conferir se ele '+
+       'entendeu sem perguntar se entendeu. São seis categorias; esta pergunta usa a '+cfu.cat+'.</p>';
+    h+='<h3 style="margin-top:14px">Técnica de sala · Doug Lemov</h3>'+
+       '<div class="pir duas" style="background:#7B2D8E;width:100%;text-align:left">'+
+       '<b>'+(cfu.tec?("técnica "+cfu.tec+" · "):"")+cfu.t+'</b><span>'+cfu.d+'</span></div>'+
+       '<p style="font-size:16px">Técnica do repertório do livro <i>Aula Nota 10</i>. '+
+       'Ela é o jeito de pôr a categoria CFU em prática dentro da sala.</p>';
   }
   h+='<h3 style="margin-top:14px">Bloom</h3>';
   ["B6","B5","B4","B3","B2","B1"].forEach(function(b){
@@ -1771,7 +2046,13 @@ function cartoes(q,r){
   MASLOW.forEach(function(m){
     h+='<div class="mas" style="background:'+m.cor+';width:'+(100+((6-m.n)*30))+'px">'+m.cod+' '+m.nome+'</div>';
   });
-  h+='<h3 style="margin-top:14px">Habilidade e descritor</h3>'+
+  const FOCO={D01:"achar a informação na tela",D02:"nomear o elemento certo",
+              D03:"aplicar a regra num caso novo",D04:"julgar o que quebra",
+              D05:"justificar a escolha"};
+  h+='<h3 style="margin-top:14px">Foco desta pergunta</h3>'+
+     '<div class="pir" style="background:'+d.hex+';width:100%;text-align:left"><b>'+
+     (FOCO[d.cod]||"")+'</b></div>'+
+     '<h3 style="margin-top:14px">Habilidade e descritor</h3>'+
      '<p style="font-size:16px"><b>Habilidade:</b> '+textoHab(q.hab)+'</p>'+
      '<p style="font-size:16px"><b>Descritor</b> (no Alura ele se chama <b>atributo</b>): '+q.atr+' · '+q.atrtxt+'</p>'+
      '<p style="font-size:16px"><b>Dificuldade oficial:</b> '+q.dif+'</p>'+
@@ -1784,11 +2065,26 @@ function cartoes(q,r){
      secAlem(q,"🎯 Agenda 2030 · ODS","ods","#1F4068")+
      secAlem(q,"🚀 PEI · protagonismo, quatro pilares e projeto de vida","pei","#4A2C7D")+
      secAlem(q,"❝ Citações","cit","#7A2828")+
+     '<div class="fechapainel"><button class="btn" onclick="painel(\'p3\')">Fechar ✓</button></div>'+
      '<p style="font-size:16px;color:var(--cinza);margin-top:8px">'+
      'As seções em construção são preenchidas em chat próprio.</p></div>';
   return h;
 }
 
+const GLOS_METODO=[
+ {t:"analogia",d:"Comparação direta entre duas situações diferentes que seguem a mesma lógica. É o que a trilha «uma comparação» faz."},
+ {t:"transferência conceitual",d:"Pegar um conceito pronto de uma área e usar para explicar outra."},
+ {t:"transposição",d:"Mover a ideia inteira para um contexto novo, adaptando os detalhes."},
+ {t:"extrapolação",d:"Supor que uma regra que vale num caso também vale em outro bem diferente. Nem sempre vale."},
+ {t:"desconstrução",d:"Quebrar uma questão grande em degraus menores, do mais simples ao mais exigente. É o que esta revisão faz."},
+ {t:"distrator",d:"A alternativa errada de uma prova. Ela é escrita para parecer certa a quem não entendeu."}
+];
+function blocoMetodo(){
+  return '<div class="secalem" style="border-top-color:#6B4B9C">'+
+    '<div class="secalem-t" style="color:#6B4B9C">🧠 As palavras do método</div>'+
+    '<div class="secalem-c">'+GLOS_METODO.map(function(g){
+      return '<p><b>'+g.t+'</b> · '+g.d+'</p>' }).join("")+'</div></div>';
+}
 function secAlem(q,titulo,campo,cor){
   const v=(q.alem&&q.alem[campo])?q.alem[campo]:null;
   let h='<div class="secalem" style="border-top-color:'+cor+'">'+
@@ -1869,18 +2165,112 @@ function parOficialVF(deg,t,qi){
                             :{alts:[err,cert],cert:1,afirma:null};
 }
 /* ---- personagens do acerto e do erro ---- */
+/* ---- cada aula tem os seus guardiões ---- */
+const ELENCO_AULA = {
+ A01:{ erro:{emo:"🌪️",par:"💨",nome:"SACI",cor:"#7B2D8E",anim:"gira",
+        falas:["Escapou dessa vez. Bora de novo?","Rodopiei e nada. Tenta mais uma.",
+               "Ih, passou perto! Tenta outra vez."]},
+       guarda:{emo:"🧜‍♀️",par:"🌴",nome:"IARA",cor:"#E0559B",sai:"🌊",
+        verbo:"mergulhou e soltou"},
+       caminho:{trava:"🐺",luaT:"🌕",livre:"🚶",luaL:"🌘",nome:"LOBISOMEM",
+        falas:["A lua minguou e o lobisomem virou gente de novo. Caminho livre.",
+               "Fechou aqui. O lobisomem se recolheu na mata."]} },
+ A03:{ erro:{emo:"🌳",par:"🐾",nome:"CURUPIRA",cor:"#2E6029",anim:"balanca",
+        falas:["Minhas pegadas apontam para trás. Você seguiu a trilha errada.",
+               "Errou o rumo. Volte e olhe de novo.",
+               "A mata confunde quem tem pressa. Tenta outra vez."]},
+       guarda:{emo:"🐊",par:"🌙",nome:"CUCA",cor:"#4A8C3F",sai:"💤",
+        verbo:"cochilou e soltou"},
+       caminho:{trava:"🐬",luaT:"🌊",livre:"🕺",luaL:"🎩",nome:"BOTO",
+        falas:["O boto saiu da água de chapéu na mão. Pode passar.",
+               "Caminho aberto. O boto virou moço e foi à festa."]} },
+ A05:{ erro:{emo:"🦉",par:"✨",nome:"MATINTA",cor:"#B05A1C",anim:"voa",
+        falas:["Assobiei e você olhou para o lado errado. De novo?",
+               "Passei voando e você não viu. Tenta mais uma.",
+               "Quase. Escuta melhor desta vez."]},
+       guarda:{emo:"🐍",par:"🔥",nome:"BOITATÁ",cor:"#B3001B",sai:"✨",
+        verbo:"apagou o fogo e soltou"},
+       caminho:{trava:"🦌",luaT:"🌿",livre:"🚶",luaL:"🍃",nome:"CAIPORA",
+        falas:["A caipora abriu a picada. Pode seguir.",
+               "Trilha liberada. A caipora foi cuidar de outra mata."]} },
+ A07:{ erro:{emo:"👹",par:"🌑",nome:"BICHO-PAPÃO",cor:"#B3001B",anim:"chama",
+        falas:["Te assustei e você errou. Respira e tenta de novo.",
+               "No escuro todo mundo tropeça. Volta e olha com calma.",
+               "Ainda não. Mas eu não mordo, pode tentar."]},
+       guarda:{emo:"🐴",par:"🔥",nome:"MULA SEM CABEÇA",cor:"#7B2D8E",sai:"💨",
+        verbo:"disparou e soltou"},
+       caminho:{trava:"🐎",luaT:"⭐",livre:"🚶",luaL:"🌟",nome:"NEGRINHO",
+        falas:["O Negrinho achou o caminho para você. Pode ir.",
+               "A estrela apontou a saída. Siga em frente."]} }
+};
+function elencoDaTela(){
+  const r=roteiro[iTela];
+  const a=(r&&r.aula)||"A01";
+  return ELENCO_AULA[a]||ELENCO_AULA.A01;
+}
+/* ---- o convite das trilhas muda de truque a cada trilha ---- */
+const MAGIA_TRILHA={
+ revisar:{emo:"📖",par:"✨",fala:"Escolha uma trilha acima. O livro abre quando você escolhe."},
+ pontos:{emo:"🎩",par:"✨",fala:"Escolha uma trilha acima. O truque só aparece depois da escolha."},
+ analogia:{emo:"🔮",par:"✨",fala:"Escolha uma trilha acima. A bola de cristal mostra por outro ângulo."}
+};
+const MAGIA_LISTA=[
+ {emo:"🎩",par:"✨"},{emo:"🔮",par:"💫"},{emo:"🪄",par:"✨"},{emo:"🕯️",par:"💫"},
+ {emo:"🎴",par:"✨"},{emo:"🧿",par:"💫"}
+];
+function magiaDaVez(){
+  // cada trilha lida troca o truque que convida para a próxima
+  const n=(AJ.lidas?AJ.lidas.length:0);
+  const seguras=[{emo:"🎩",par:"✨"},{emo:"🔮",par:"💫"},{emo:"🎴",par:"✨"}];
+  return seguras[n % seguras.length];
+}
 const P_LOBO={emo:"🐺",par:"🌘",anim:"anda",nome:"LOBO",cor:"#4A5C64"};
 const P_CURUPIRA={emo:"🌳",par:"🐾",anim:"balanca",nome:"CURUPIRA",cor:"#2E6029"};
 const P_LUA={emo:"🌙",par:"⭐",anim:"boia",nome:"LUA",cor:"#4A2C7D"};
 const P_BOITATA={emo:"🔥",par:"✨",anim:"chama",nome:"BOITATÁ",cor:"#B3001B"};
-const FALA_SEGUE=["Caminho livre. Pode seguir.","Fechou aqui. Vamos para a próxima.",
-  "Tudo certo nesta tela. Segue comigo.","Trilha limpa. Próxima parada."];
+const FALA_SEGUE=["A lua minguou e o lobisomem virou gente de novo. Caminho livre.",
+  "Fechou aqui. O lobisomem se recolheu na mata.","Tudo certo nesta tela. Pode seguir tranquilo.",
+  "Trilha limpa. A lua já não chama o lobisomem."];
 const FALA_CAPA=["Guardei esta aula para você. Entre com calma.",
   "Daqui em diante é assunto novo. Fique atento.","Aula nova, mata nova. Vamos juntos."];
-const FALA_PARCIAL=["Pausa. Olhe até onde você chegou.",
-  "Dez perguntas passaram. Respire e confira.","Boa hora para olhar para trás um instante."];
+const FALA_PARCIAL=["Primeira parada. Olhe até onde você chegou.",
+  "Segunda parada. Dez perguntas a mais no seu caminho.",
+  "Terceira parada. Falta pouco agora.",
+  "Última parada antes do fim. Respire e siga.",
+  "Mais uma parada. Confira e continue."];
 const FALA_FINAL=["Acabou! Agora leve o placar para o professor Marcos.",
   "Chegou ao fim. Mostre esta tela ao professor Marcos."];
+/* ---- fauna brasileira: um animal por aula e por tentativa ---- */
+const ACERTO_FAUNA = {
+ A01:[{emo:"🦜",par:"🌻",nome:"ARARA",cor:"#E07B2C",anim:"voa",vira:true},
+      {emo:"🐢",par:"🍃",nome:"JABUTI",cor:"#2E6029",anim:"anda"},
+      {emo:"🐝",par:"🌼",nome:"ABELHA",cor:"#C79A18",anim:"voa"},
+      {emo:"🐜",par:"🌿",nome:"FORMIGA",cor:"#7A5C00",anim:"anda"}],
+ A03:[{emo:"🦋",par:"🌸",nome:"BORBOLETA",cor:"#7B2D8E",anim:"voa",vira:true},
+      {emo:"🐸",par:"💧",nome:"PERERECA",cor:"#2E6029",anim:"boia"},
+      {emo:"🐞",par:"🌿",nome:"JOANINHA",cor:"#B3001B",anim:"anda"},
+      {emo:"🦆",par:"💧",nome:"MARRECO",cor:"#2E5C8A",anim:"boia"}],
+ A05:[{emo:"🐠",par:"💧",nome:"ACARÁ",cor:"#2E5C8A",anim:"boia",vira:true},
+      {emo:"🦀",par:"🌊",nome:"CARANGUEJO",cor:"#B05A1C",anim:"anda"},
+      {emo:"🐌",par:"🍃",nome:"CARAMUJO",cor:"#8A6D00",anim:"anda"},
+      {emo:"🐟",par:"🌊",nome:"PIRARUCU",cor:"#2E8C7A",anim:"boia"}],
+ A07:[{emo:"🐆",par:"🌳",nome:"ONÇA",cor:"#B05A1C",anim:"anda",vira:true},
+      {emo:"🐒",par:"🍌",nome:"MACACO",cor:"#7A5C00",anim:"balanca"},
+      {emo:"🦅",par:"⛰️",nome:"GAVIÃO",cor:"#4A5C64",anim:"voa"},
+      {emo:"🐦",par:"🌅",nome:"SABIÁ",cor:"#E07B2C",anim:"voa"}]
+};
+const FALA_FAUNA=[
+ ["Isso! De primeira, sem titubear.","Boa! Você leu com calma e acertou.","Acertou de primeira. Continua assim."],
+ ["Chegou na segunda. O importante é ter entendido.","Devagar e sempre. Agora ficou claro.","Voltou e acertou. Isso também vale."],
+ ["Custou, mas você achou o caminho.","Terceira e certa. Persistir é isso.","Não desistiu, e deu certo."],
+ ["Na última, mas chegou.","Foi no limite, e você fechou.","Quatro tentativas e a resposta certa. Valeu a insistência."]
+];
+function faunaDaTela(t){
+  const r=roteiro[iTela];
+  const a=(r&&r.aula)||"A01";
+  const lista=ACERTO_FAUNA[a]||ACERTO_FAUNA.A01;
+  return lista[Math.min(Math.max(t,1),4)-1];
+}
 const P_ARARA={emo:"🦜",par:"🎉",anim:"voa",nome:"ARARA",cor:"#E07B2C"};
 const P_CAGADO={emo:"🐢",par:"🍃",anim:"anda",nome:"CÁGADO",cor:"#2E6029"};
 const P_SACI={emo:"🌪️",par:"💨",anim:"gira",nome:"SACI",cor:"#7B2D8E"};
@@ -1895,7 +2285,7 @@ const FALA_ERRO=["Escapou dessa vez. Bora de novo?","Ih, passou perto! Tenta out
   "Ainda não. Mas quase!","Rodopiei e nada. Tenta mais uma."];
 function balaoPersona(p,fala,extra){
   return '<div class="cperso" style="border-left-color:'+p.cor+'">'+
-    '<span class="pcena"><span class="pav '+(p.anim||"boia")+'">'+p.emo+'</span>'+
+    '<span class="pcena"><span class="pav '+(p.anim||"boia")+(p.vira?" vira-dir":"")+'">'+p.emo+'</span>'+
     (p.par?'<span class="ppar '+(p.anim||"boia")+'2">'+p.par+'</span>':'')+'</span>'+
     '<span class="pbloco"><span class="pnome" style="color:'+p.cor+'">'+p.nome+'</span>'+
     '<span class="pfala">'+fala+'</span>'+(extra||'')+'</span></div>';
@@ -1945,16 +2335,42 @@ function lotesDeTermos(q,r){
   return lotes;
 }
 function faltaLer(lista){ return lista.filter(function(x){ return !LIDOS[x.t] }) }
+let EXIG_CACHE={}, RENDER_ULT=-1;
 function exigenciaAtual(q,r){
+  // a palavra pedida numa tela e numa tentativa não muda no meio do caminho
+  const chave=iTela+"|"+tentAtual;
+  if(EXIG_CACHE[chave]){
+    const guardados=EXIG_CACHE[chave];
+    const faltando=guardados.filter(function(x){ return !LIDOS[x.t] });
+    return {termos:faltando, precisaTrilha:(tentAtual>=2)};
+  }
   const lotes=lotesDeTermos(q,r);
   // só o lote da tentativa atual: no máximo 2 palavras por vez
+  // 1ª tentativa: só a palavra principal, e só se ela estiver visível na tela
+  if(tentAtual<2){
+    const p=faltaLer(lotes[0]||[]).slice(0,1);
+    EXIG_CACHE[chave]=p;
+    return {termos:p, precisaTrilha:false};
+  }
   const nivel=Math.min(tentAtual-1,4);
+  // 1ª tentativa: uma palavra. Da 2ª em diante: duas.
   const termos=faltaLer(lotes[nivel]||[]).slice(0,2);
-  return {termos:termos, precisaTrilha:(tentAtual>=2)};
+  EXIG_CACHE[chave]=termos;
+  return {termos:termos, precisaTrilha:true};
+}
+function termoVisivel(q,r,t){
+  const deg=q[r.deg]||{}, tl=t.toLowerCase();
+  const alvo=(deg.p||"").toLowerCase();
+  const alts=(parAtual&&parAtual.alts?parAtual.alts.join(" "):"").toLowerCase();
+  return alvo.indexOf(tl)>=0 || alts.indexOf(tl)>=0 ||
+         (q.fala||"").toLowerCase().indexOf(tl)>=0 ||
+         (q.codigo||"").toLowerCase().indexOf(tl)>=0 ||
+         (q.contexto||"").toLowerCase().indexOf(tl)>=0;
 }
 function podeResponder(q,r){
   const e=exigenciaAtual(q,r);
-  if(e.termos.length) return false;
+  const visiveis=e.termos.filter(function(x){ return termoVisivel(q,r,x.t) });
+  if(visiveis.length) return false;
   if(e.precisaTrilha && AJ.lidas.length < Math.min(tentAtual-1,3)) return false;
   return true;
 }
@@ -2075,6 +2491,25 @@ function marcarTermos(txt,q){
   return partes.join("");
 }
 /* ---- sanduíche: o código entra no meio do contexto ---- */
+function blocoCodigo(q){
+  if(!q.codigo) return "";
+  return (q.codigo.trim().charAt(0)==="<") ? q.codigo
+       : ('<div class="pycode">'+pintarPython(q.codigo)+'</div>');
+}
+function contextoEmPartes(txt,q,pref,detalhado){
+  const frases=String(txt||"").split(/(?<=[.!?])\s+/).filter(function(x){return x.trim()});
+  const blocos=[]; let atual=[];
+  frases.forEach(function(f){
+    atual.push(f);
+    if(atual.join(" ").length>150){ blocos.push(atual.join(" ")); atual=[] }
+  });
+  if(atual.length) blocos.push(atual.join(" "));
+  const saida=blocos.map(function(b,i){
+    return {txt:b, html:'<div class="ctxparte"><span class="ctxnum">'+pref+'.'+(i+1)+'</span>'+
+           '<span class="ctxtxt">'+marcarTermos(b,q)+'</span></div>'};
+  });
+  return arguments[3] ? saida : saida.map(function(x){return x.html}).join("");
+}
 function contextoEmDuas(ctx){
   const m=String(ctx).match(/^([\s\S]*?(?:abaixo|a seguir|seguinte)[^.]*\.)([\s\S]*)$/i);
   if(!m) return [ctx,""];
@@ -2084,12 +2519,18 @@ function contextoEmDuas(ctx){
 
   const ctx=contextoEmDuas(q.contexto);
   h+='<div class="gridq"><div class="col-pri">';
-  h+='<div class="cverde"><h3>'+q.titulo+' · '+q.persona+'</h3>'+
-     '<p>'+marcarTermos(ctx[0],q)+'</p>';
-  if(q.codigo) h+= (q.codigo.trim().charAt(0)==="<")
-      ? q.codigo
-      : ('<div class="pycode">'+pintarPython(q.codigo)+'</div>');
-  if(ctx[1]) h+='<p>'+marcarTermos(ctx[1],q)+'</p>';
+  h+='<div class="cverde"><h3>'+q.titulo+' · '+q.persona+'</h3>';
+  // o código entra logo depois da parte que fala dele, não sempre no fim
+  const partesC=contextoEmPartes(ctx[0],q,"C",true);
+  const cita=/程|código|programa|bloco|linha|comando|script|trecho/i;
+  let posCod=-1;
+  partesC.forEach(function(p,i){ if(posCod<0 && cita.test(p.txt)) posCod=i });
+  partesC.forEach(function(p,i){
+    h+=p.html;
+    if(i===posCod && q.codigo) h+=blocoCodigo(q);
+  });
+  if(posCod<0 && q.codigo) h+=blocoCodigo(q);
+  if(ctx[1]) h+=contextoEmPartes(ctx[1],q,"D");
   h+='<div class="dicagl">📖 As palavras destacadas abrem uma explicação. Toque nelas enquanto lê.</div>';
   h+='</div>';
   if(r.deg!=="d3"&&q.fala)
@@ -2177,22 +2618,22 @@ function responder(i){
     registro[r.n]={tent:tentAtual,ts:Date.now(),ajudou:(AJ.lidas.length>0)};
     registro[r.n].selo=carimbar(r.n,tentAtual,registro[r.n].ts);
     const nP=(r.n||1);
-    h=(tentAtual===1)
-      ? balaoPersona(P_ARARA, escolheFala(FALA_ACERTO1,nP))
-      : balaoPersona(P_CAGADO, escolheFala(FALA_ACERTO2,nP));
+    const A=faunaDaTela(tentAtual);
+    h=balaoPersona(A, escolheFala(FALA_FAUNA[Math.min(tentAtual,4)-1],nP));
     h+='<div class="veredito ok">✔ Você acertou na tentativa '+tentAtual+
       (AJ.lidas.length?' , depois de usar a ajuda.':'.')+'</div>';
   } else if(tentAtual<MAX_TENT){
     tentAtual++;
-    h=balaoPersona(P_SACI, escolheFala(FALA_ERRO,(r.n||1)+tentAtual));
-    h+='<div class="veredito no">✘ Ainda não. Leia uma trilha da ajuda, logo abaixo. '+
+    const E=elencoDaTela().erro;
+    h=balaoPersona(E, escolheFala(E.falas,(r.n||1)+tentAtual));
+    h+='<div class="veredito no">✘ Ainda não. A ajuda do BIT está logo abaixo. '+
       'Quando terminar, o botão de tentar de novo aparece lá no fim.</div>';
-    depoisDaAjuda='<button class="btn" data-t="Tentar de novo · tentativa '+tentAtual+' de '+MAX_TENT+
-      '" onclick="render()">Tentar de novo · tentativa '+tentAtual+' de '+MAX_TENT+'</button>';
+    depoisDaAjuda='';
   } else {
     registro[r.n]={tent:4,ts:Date.now()};registro[r.n].selo=carimbar(r.n,4,registro[r.n].ts);
     registro[r.n].ajudou=true;
-    h=balaoPersona(P_SACI,"Essa eu levei comigo. Mas o BIT vai te contar.");
+    const E4=elencoDaTela().erro;
+    h=balaoPersona(E4,"Essa eu levei comigo. Mas o BIT vai te contar.");
     h+='<div class="veredito no">✘ Esta era a 4ª tentativa.</div>';
     const dd=BANCO[r.qi][r.deg];
     if(dd && dd.ok && dd.ok.length){
@@ -2219,6 +2660,7 @@ function responder(i){
   const aj=document.getElementById("ajuda");
   if(aj){
     aj.innerHTML=blocoAjuda(r)+(depoisDaAjuda?('<div id="depois">'+depoisDaAjuda+'</div>'):"");
+    pintarTrava(qq,r); marcarObrigatorias(qq,r);
     if(ajudaObrigatoria()){
       travarAlternativas();
       const bt=aj.querySelector("#depois .btn");
@@ -2234,12 +2676,29 @@ const TRILHAS=[{id:"revisar", r:"📚 revisar a aula",  t:"Me ajude a revisar a 
                {id:"analogia",r:"🍰 uma comparação",  t:"Me explique com uma comparação"}];
 let AJ={trilha:null,pos:0,fim:false,lidas:[]};
 
+function trilhaPercurso(r){
+  const q=BANCO[r.qi];
+  const a=(AULAS.filter(function(x){return x.id===q.aula})[0])||{};
+  const objs=String(a.objetivo||"").split(/\.\s+/).filter(function(x){return x.trim()});
+  const daAula=roteiro.filter(function(x){return x.t==="perg"&&x.aula===q.aula});
+  const feitas=daAula.filter(function(x){return registro[x.n]}).length;
+  const partes=[];
+  partes.push("📘 "+(a.nome||"esta aula")+" · você já respondeu "+feitas+" de "+daAula.length+
+              " perguntas dela.");
+  if(objs.length){
+    partes.push("O que esta aula pede de você:");
+    objs.slice(0,3).forEach(function(o,i){ partes.push((i+1)+" · "+o.replace(/\.$/,"")+".") });
+  }
+  partes.push("Esta pergunta é do tema "+q.ordem+" · "+q.titulo+".");
+  partes.push("Volte ao texto da situação e procure a parte que responde a isso.");
+  return partes;
+}
 function trilhasDe(r){
   const q=BANCO[r.qi],deg=q[r.deg];
   if(deg.ajuda&&deg.ajuda.length>=3)
-    return {revisar:deg.ajuda[0],pontos:deg.ajuda[1],analogia:deg.ajuda[2]};
+    return {revisar:trilhaPercurso(r),pontos:deg.ajuda[1],analogia:deg.ajuda[2]};
   if(deg.ajuda&&deg.ajuda.length===2){
-    const s={revisar:deg.ajuda[0],pontos:deg.ajuda[1]};
+    const s={revisar:trilhaPercurso(r),pontos:deg.ajuda[1]};
     if(q.analogia&&q.analogia.length) s.analogia=q.analogia;
     return s;
   }
@@ -2260,6 +2719,10 @@ function ajudaObrigatoria(){
 function blocoAjuda(r){
   const T=trilhasDe(r);
   const primeira = (roteiro[iTela] && roteiro[iTela].n===1);
+  // dois ajudantes: BIT e BIA, alternando por pergunta
+  const AJUD = (generoDoNome(estudante)==="F")
+             ? {emo:"👩‍🔬",par:"💡",nome:"B.IA"}
+             : {emo:"🤖",par:"⚙️",nome:"BIT"};
   const ABRE=["Vou te ajudar a entender esta pergunta. Escolha um caminho.",
               "Bora destrinchar isso juntos? Escolha por onde começar.",
               "Calma, dá para entender. Escolha uma trilha e eu explico.",
@@ -2272,29 +2735,47 @@ function blocoAjuda(r){
                   "Última trilha. Depois dela você tenta de novo."];
   const idx=(roteiro[iTela]? roteiro[iTela].n : 0);
   const falaBit = (AJ.lidas.length===0)
-    ? (primeira ? "Oi, eu sou o BIT. Estou aqui para te ajudar a entender a pergunta, não para atrapalhar. Escolha um caminho."
+    ? (primeira ? "Oi, eu sou o "+AJUD.nome+". Estou aqui para te ajudar a entender a pergunta, não para atrapalhar. Escolha um caminho."
                 : ABRE[idx % ABRE.length])
     : (AJ.lidas.length===1 ? SEGUNDA[idx % SEGUNDA.length] : TERCEIRA[idx % TERCEIRA.length]);
-  let h='<div class="luri"><div class="luri-t"><span class="bitav">🤖</span>'+
-        '<span class="bitnome">BIT</span></div>'+
+  let h='<div class="luri"><div class="luri-t"><span class="bitav">'+AJUD.emo+'</span>'+
+        '<span class="bitnome">'+AJUD.nome+'</span></div>'+
         '<div class="bitbalao">'+falaBit+'</div>'+
-        '<div class="luri-s">A trilha vem em pedacinhos: leia um, espere liberar e toque em «próxima dica».</div>'+
+        (function(){
+           const precisa=Math.min(Math.max(tentAtual-1,0),3);
+           if(!precisa) return '<div class="luri-s">A trilha vem em pedacinhos: leia um, espere liberar e toque em «próxima dica».</div>';
+           const T=trilhasDe(r);
+           const falta=TRILHAS.filter(function(x){ return T[x.id] && AJ.lidas.indexOf(x.id)<0 });
+           return '<div class="bitconta">📍 trilhas desta pergunta: <b>'+AJ.lidas.length+' de '+precisa+
+             '</b> · falta '+(falta.length===1?'':'uma destas: ')+
+             falta.map(function(x){return '<span class="trilhaq">'+x.r+'</span>'}).join(' ou ')+'</div>'+
+             '<div class="luri-s">Leia um pedaço, espere liberar e toque em «próxima dica».</div>';
+         })()+
         '<div class="abas abasaj">';
   TRILHAS.forEach(function(t){
     if(!T[t.id]) return;
     const on=(AJ.trilha===t.id);
-    h+='<button class="aba aj'+(on?" on":"")+(AJ.lidas.indexOf(t.id)>=0?" fim":"")+
-       '" title="'+t.t+'" onclick="abrirTrilha(\''+t.id+'\')">'+t.r+'</button>';
+    const lida=(AJ.lidas.indexOf(t.id)>=0);
+    const faltando=(!lida && ajudaObrigatoria());
+    h+='<button class="aba aj'+(on?" on":"")+(lida?" fim":"")+(faltando?" pede":"")+
+       '" title="'+t.t+'" onclick="abrirTrilha(\''+t.id+'\')">'+t.r+(lida?' ✓':'')+'</button>';
   });
   h+='</div><div id="tr">'+(AJ.trilha?"":'<div class="vaziodica"><span class="vd-mao">👆</span>'+
-        '<span class="pcena"><span class="pav chama">🎩</span>'+
-        '<span class="ppar chama2">✨</span></span>'+
-        '<span class="vd-txt">Escolha uma trilha acima. O truque só aparece depois da escolha.</span></div>')+'</div></div>';
+        '<span class="pcena"><span class="pav chama">'+magiaDaVez().emo+'</span>'+
+        '<span class="ppar chama2">'+magiaDaVez().par+'</span></span>'+
+        '<span class="vd-txt">'+
+        (AJ.lidas&&AJ.lidas.length===0
+          ? "Escolha uma trilha acima. O truque só aparece depois da escolha."
+          : (AJ.lidas.length===1
+             ? "Escolha outra trilha. Cada uma mostra a mesma ideia por um caminho."
+             : "Falta uma trilha. É a que costuma fechar a ideia."))+
+        '</span></div>')+'</div></div>';
   return h;
 }
 /* o aviso do cadeado fica colado nas alternativas, porque é sobre elas */
 function pintarTrava(q,r){
-  const alvo=document.getElementById("travaBox"); if(!alvo) return;
+  const alvo=document.getElementById("travaBox"); if(!alvo||!q||!r||r.t!=="perg") return;
+  alvo.innerHTML="";
   const e=exigenciaAtual(q,r);
   if(podeResponder(q,r)){ alvo.innerHTML=""; return }
   let h="";
@@ -2309,21 +2790,21 @@ function pintarTrava(q,r){
       if((q2.fala||"").toLowerCase().indexOf(tl)>=0) return "na fala do colega";
       if((q2.codigo||"").toLowerCase().indexOf(tl)>=0) return "no trecho de programação";
       if((q2.contexto||"").toLowerCase().indexOf(tl)>=0) return "no texto da situação";
-      return "no card do glossário, ao lado";
+      return null;   // não está visível nesta tela: não vale cobrar
     }
-    const lista=e.termos.map(function(x){
+    const visiveis=e.termos.filter(function(x){ return !!ondeEsta(x.t) });
+    if(!visiveis.length){ e.termos=[]; }
+    const lista=visiveis.map(function(x){
       return '<span class="palavraq">«'+x.t+'»</span> <i>'+ondeEsta(x.t)+'</i>';
     }).join(' e ');
-    h+='<div class="travaj termo"><span class="cena-ilha">'+
-       '<span class="yara">🧜‍♀️</span><span class="palmeira">🌴</span></span>'+
-       '<span class="ynome">YARA</span><span class="yfala"><b>guarda '+
+    const G=elencoDaTela().guarda;
+    if(visiveis.length) h+='<div class="travaj termo"><span class="cena-ilha">'+
+       '<span class="yara">'+G.emo+'</span><span class="palmeira">'+G.par+'</span></span>'+
+       '<span class="ynome" style="color:'+G.cor+'">'+G.nome+'</span><span class="yfala"><b>guarda '+
        (e.termos.length===1?'esta palavra':'estas palavras')+'.</b> Procure '+lista+
        ', toque nela e leia. Aí ela solta as alternativas.</span>'+
        '<span class="ch-fim">🔒</span></div>';
   }
-  if(e.precisaTrilha && AJ.lidas.length < Math.min(tentAtual-1,3))
-    h+='<div class="travaj bit">🤖 O BIT pede '+(AJ.lidas.length?'outra trilha':'uma trilha')+
-       ' antes da próxima tentativa.</div>';
   alvo.innerHTML=h;
 }
 /* a palavra obrigatória pulsa em dourado; as outras ficam normais */
@@ -2331,12 +2812,14 @@ function marcarObrigatorias(q,r){
   const e=exigenciaAtual(q,r);
   const nomes={}; e.termos.forEach(function(x){ nomes[x.t]=1 });
   document.querySelectorAll('.tchip').forEach(function(x){
-    x.classList.toggle('obrig', !!nomes[x.textContent.trim()]);
+    const t=x.textContent.trim().replace(/\s*✓$/,"");
+    x.classList.toggle('obrig', !!nomes[t]);
+    x.classList.toggle('jalido', !!LIDOS[t]);
   });
 }
 function segundosDaFatia(txt){
   const n=String(txt||"").replace(/<[^>]*>/g," ").split(/\s+/).filter(Boolean).length;
-  return Math.max(4,Math.min(9,Math.round(n/6)));
+  return Math.max(4,Math.min(12,Math.round(n/6)));
 }
 function abrirTrilha(id){
   AJ.trilha=id; AJ.pos=0;
@@ -2361,43 +2844,72 @@ function pintarDica(txt){
   }
   return t;
 }
+function fatiasDaTrilha(){
+  const r=roteiro[iTela];
+  const T=trilhasDe(r);
+  const t=T[AJ.trilha];
+  if(!t) return [];
+  return Array.isArray(t)?t:[String(t)];
+}
 function mostrarFatia(){
-  const r=roteiro[iTela],T=trilhasDe(r),fs=T[AJ.trilha];
-  if(!fs) return;
-  const ult=(AJ.pos>=fs.length-1);
-  const seg=segundosDaFatia(fs[AJ.pos]);
+  const fs=fatiasDaTrilha();
   const rot=TRILHAS.filter(function(x){return x.id===AJ.trilha})[0];
+  const PASSO=2;                                   // duas dicas por vez
+  const ate=Math.min(AJ.pos+PASSO-1, fs.length-1);
   let h='<div class="fatia-tit">'+(rot?rot.t:"")+'</div>';
-  // as dicas se ACUMULAM: a nova entra embaixo, as anteriores continuam à vista
-  for(let k=0;k<=AJ.pos;k++){
+  for(let k=0;k<=ate;k++){
     h+='<div class="fatia'+(k<AJ.pos?" ja":"")+'"><span class="fnum">'+(k+1)+'</span>'+
        '<span class="ftxt">'+pintarDica(fs[k])+'</span></div>';
   }
+  const fim=(ate>=fs.length-1);
+  const txtNovo=fs.slice(AJ.pos,ate+1).join(" ");
   h+='<div class="fatia-nav">'+
-     '<span class="fatia-cont">parte '+(AJ.pos+1)+' de '+fs.length+'</span>'+
-     '<span class="fatia-rel" id="relF"></span>';
-  h+= ult ? '<button class="btnaj ok" id="btF" disabled onclick="fimTrilha()">✓ terminei esta trilha</button>'
-          : '<button class="btnaj" id="btF" disabled onclick="proxFatia()">próxima dica ▸</button>';
-  h+='</div>';
+     '<span class="fatia-cont">parte '+Math.min(ate+1,fs.length)+' de '+fs.length+'</span>'+
+     '<span class="fatia-rel" id="relF"></span>'+
+     (fim
+       ? '<button class="btnaj ok" id="btF" disabled onclick="fimTrilha()">✓ terminei esta trilha</button>'
+       : '<button class="btnaj" id="btF" disabled onclick="proxFatia()">próximas dicas ▸</button>')+
+     '</div>';
   document.getElementById("tr").innerHTML=h;
-  // contador invisível: nada de segundos na tela, só o botão liberando no fim
+  const seg=segundosDaFatia(txtNovo);
   const bt=document.getElementById("btF");
-  setTimeout(function(){
-    const b=document.getElementById("btF");
-    if(b) b.disabled=false;
-  },seg*1000);
+  if(bt){
+    bt.disabled=true;
+    setTimeout(function(){ const b=document.getElementById("btF"); if(b) b.disabled=false }, seg*1000);
+  }
+  AJ.ate=ate;
 }
-function proxFatia(){ AJ.pos++; mostrarFatia() }
+function proxFatia(){ AJ.pos=(AJ.ate!==undefined?AJ.ate:AJ.pos)+1; mostrarFatia() }
 function fimTrilha(){
   AJ.fim=true;
   if(AJ.lidas.indexOf(AJ.trilha)<0) AJ.lidas.push(AJ.trilha);
+  const r=roteiro[iTela], q=BANCO[r.qi];
+  // se a leitura era tudo que faltava, a próxima tentativa entra sozinha
+  if(podeResponder(q,r)){
+    render();
+    const cx=document.getElementById("travaBox");
+    const AJ2=(generoDoNome(estudante)==="F")
+             ? {emo:"👩‍🔬",par:"💡",nome:"B.IA"}
+             : {emo:"🤖",par:"⚙️",nome:"BIT"};
+    if(cx) cx.innerHTML='<div class="travaj solta"><span class="pcena">'+
+      '<span class="pav sai-cena">'+AJ2.emo+'</span>'+
+      '<span class="ppar gira2">'+AJ2.par+'</span></span>'+
+      '<span class="yfala"><b>'+AJ2.nome+' ·</b> expliquei o que dava. Agora é com você · '+
+      'tentativa '+tentAtual+' de '+MAX_TENT+'.</span></div>';
+    setTimeout(function(){
+      const c3=document.getElementById("travaBox");
+      const cn=c3&&c3.querySelector(".pcena");
+      if(cn) cn.innerHTML='<span class="ppar">✨</span>';
+    },1800);
+    const al=document.getElementById("alts");
+    if(al && al.scrollIntoView) al.scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
   const t=document.querySelector(".travaj"); if(t) t.remove();
-  destravarAlternativas();
-  const bt=document.querySelector("#depois .btn");
-  if(bt){ bt.disabled=false; bt.textContent=bt.getAttribute("data-t")||"Tentar de novo" }
   const tr=document.getElementById("tr");
   if(tr) tr.insertAdjacentHTML("beforeend",
-    '<div class="fatia ok">✅ Trilha concluída. Agora tente responder.</div>');
+    '<div class="fatia ok">✅ Trilha concluída. Ainda falta a leitura que a Iara pediu.</div>');
+  pintarTrava(q,r); marcarObrigatorias(q,r);
 }
 function destravarAlternativas(){
   document.querySelectorAll("#alts .alt").forEach(function(b){ b.disabled=false; b.classList.remove("travada") });
@@ -2406,6 +2918,7 @@ function travarAlternativas(){
   document.querySelectorAll("#alts .alt").forEach(function(b){ b.disabled=true; b.classList.add("travada") });
 }
 
+let GLOS_COMPLETO=false;
 let LIDOS={};
 if(MODO_TESTE){
   // no modo do professor cada abertura recomeça do zero, para as travas aparecerem
@@ -2416,58 +2929,99 @@ if(MODO_TESTE){
 let G_ATUAL=null;
 function segundosDoTexto(txt){
   const n=String(txt||"").split(/\s+/).filter(Boolean).length;
-  return Math.max(3,Math.min(6,Math.round(n/7)));
+  return Math.max(2,Math.min(5,Math.round(n/7)-1));
 }
-function partesDoTermo(g){
+function partesDoTermo(g,q,completo){
   const p=String(g.d).split(/(?<=\.)\s+/);
   const a=p.shift()||g.d, b=p.join(" ")||"";
   const ex=(typeof EXTRA!=="undefined"&&EXTRA[g.t])?EXTRA[g.t]:null;
-  const r=[{rot:"o que é",txt:a}];
-  if(ex&&ex.serve) r.push({rot:"para que serve",txt:ex.serve});
-  if(b) r.push({rot:"o que não é",txt:b});
-  if(ex&&ex.ex) r.push({rot:"exemplo",txt:ex.ex});
-  return r;
+  const r=[{rot:"o que é · definição",txt:a}];
+  if(ex&&ex.serve) r.push({rot:"para que serve · função",txt:ex.serve});
+  if(b) r.push({rot:"o que não é · contraste",txt:b});
+  if(ex&&ex.ex) r.push({rot:"exemplo · aplicação",txt:ex.ex});
+  if(q&&q.analogia&&q.analogia.length)
+    r.push({rot:"uma comparação · analogia",txt:"🍰 "+q.analogia.join(" ")});
+  // no texto ficam três abas; o glossário do PARA SABER MAIS abre as cinco
+  return completo ? r : r.slice(0,4);
+}
+function abrirGlosCompleto(qi,gi){ GLOS_COMPLETO=true; abrirG(qi,gi); GLOS_COMPLETO=false }
+function abrirMetodo(i){
+  const g=GLOS_METODO[i]; if(!g) return;
+  const cx=document.getElementById("caixaG");
+  cx.innerHTML='<div class="gcab"><span class="yara">🧠</span>'+
+    '<span class="ynome" style="color:#6B4B9C">MÉTODO</span>'+
+    '<span class="gfala">como esta revisão trabalha</span></div>'+
+    '<h2>🧠 '+g.t+'</h2><div class="pane on">'+g.d+'</div>'+
+    '<button class="btn" onclick="fecharModal(\'modalG\')">Fechar ✓</button>';
+  G_ATUAL=null;
+  document.getElementById("modalG").classList.add("abre");
 }
 function abrirG(qi,gi){
   const g=BANCO[qi].glossario[gi];
-  const abas=partesDoTermo(g);
+  const abas=partesDoTermo(g,BANCO[qi],!!GLOS_COMPLETO);
   const jaLeu=!!LIDOS[g.t];
   G_ATUAL={t:g.t,abas:abas,vistas:{0:1},jaLeu:jaLeu};
-  let h='<div class="gcab"><span class="yara">🧜‍♀️</span>'+
-        '<span class="ynome">YARA</span>'+
+  const G3=elencoDaTela().guarda;
+  let h='<div class="gcab"><span class="yara">'+G3.emo+'</span>'+
+        '<span class="ynome" style="color:'+G3.cor+'">'+G3.nome+'</span>'+
         '<span class="gfala">guarda esta palavra</span></div>'+
         '<h2>📖 '+g.t+'</h2><div class="abas">';
   abas.forEach(function(a,n){
     h+='<button class="aba'+(n===0?" on":"")+'" data-p="'+n+'" '+
-       ((n&&!jaLeu)?'disabled':'')+' onclick="trocarAba('+n+')">'+a.rot+'</button>';
+       ''+' onclick="trocarAba('+n+')">'+a.rot+'</button>';
   });
-  h+='</div>';
+  h+='</div><div class="relg" id="relG"></div>';
   abas.forEach(function(a,n){
     h+='<div class="pane'+(n===0?" on":"")+'" data-pane="'+n+'">'+a.txt+'</div>';
   });
-  h+='<button class="btn" id="fecharG" '+(jaLeu?'':'disabled')+
-     ' onclick="fecharG()">'+(jaLeu?"Fechar ✓":("leia as "+abas.length+" abas · faltam "+(abas.length-1)))+'</button>';
+  h+='<button class="btn'+(jaLeu?' pronto':' escondido')+'" id="fecharG" '+(jaLeu?'':'disabled')+
+     ' onclick="fecharG()">'+(jaLeu?"Fechar ✓":"Fechar ✓")+'</button>';
   document.getElementById("caixaG").innerHTML=h;
   document.getElementById("modalG").classList.add("abre");
-  if(!jaLeu) travarAba(0);
+  if(!jaLeu){ G_ATUAL.vistas={}; trocarAba(0) }
+  else { const bt=document.getElementById("fecharG"); if(bt){ bt.disabled=false } }
 }
 function trocarAba(n){
   if(!G_ATUAL) return;
   const cx=document.getElementById("caixaG");
-  const b=cx.querySelector('.aba[data-p="'+n+'"]');
-  if(b&&b.disabled) return;
-  cx.querySelectorAll(".aba").forEach(function(x){x.classList.remove("on")});
-  cx.querySelectorAll(".pane").forEach(function(x){x.classList.remove("on")});
-  if(b) b.classList.add("on");
+  cx.querySelectorAll(".aba").forEach(function(x){ x.classList.remove("on") });
+  cx.querySelectorAll(".pane").forEach(function(x){ x.classList.remove("on") });
+  const b=cx.querySelector('.aba[data-p="'+n+'"]'); if(b) b.classList.add("on");
   const p=cx.querySelector('[data-pane="'+n+'"]'); if(p) p.classList.add("on");
-  G_ATUAL.vistas[n]=1;
-  conferirG(); travarAba(n);
+  G_ATUAL.atual=n;
+  const seg=segundosDoTexto(G_ATUAL.abas[n].txt);
+  const rel=document.getElementById("relG");
+  if(rel) rel.textContent="⏳ leia com calma… "+seg+"s";
+  clearTimeout(G_ATUAL.timer);
+  let resta=seg;
+  clearInterval(G_ATUAL.tick);
+  G_ATUAL.tick=setInterval(function(){
+    resta--;
+    const r=document.getElementById("relG");
+    if(r&&resta>0) r.textContent="⏳ leia com calma… "+resta+"s";
+    if(resta<=0) clearInterval(G_ATUAL.tick);
+  },1000);
+  G_ATUAL.timer=setTimeout(function(){
+    if(!G_ATUAL) return;
+    G_ATUAL.vistas[n]=1;
+    const ab=document.querySelector('#caixaG .aba[data-p="'+n+'"]');
+    if(ab) ab.classList.add("lida");
+    // a próxima aba abre sozinha; no fim, libera o fechar
+    if(n+1<G_ATUAL.abas.length){ trocarAba(n+1) }
+    else {
+      const r=document.getElementById("relG");
+      if(r) r.textContent="✅ leitura concluída";
+      const bt=document.getElementById("fecharG");
+      if(bt){ bt.disabled=false; bt.textContent="Fechar ✓"; bt.classList.add("pronto") }
+    }
+    conferirG();
+  }, seg*1000);
 }
+const ABAS_MIN=3;
 function conferirG(){
   const bt=document.getElementById("fecharG"); if(!bt||!G_ATUAL) return;
   const total=G_ATUAL.abas.length, n=Object.keys(G_ATUAL.vistas).length;
-  if(n<total) bt.textContent="leia as "+total+" abas · faltam "+(total-n);
-  else if(bt.disabled) bt.textContent="leia com calma…";
+  if(n>=total){ bt.disabled=false; bt.classList.remove("escondido"); bt.classList.add("pronto") }
 }
 function travarAba(p){
   if(!G_ATUAL||G_ATUAL.jaLeu) return;
@@ -2503,12 +3057,19 @@ function fecharG(){
     if(soltou){
       const cx=document.getElementById("travaBox");
       if(cx && cx.querySelector(".yara")){
+        const G2=elencoDaTela().guarda;
         cx.innerHTML='<div class="travaj solta">'+
-          '<span class="cena-ilha"><span class="yara mergulha">🧜‍♀️</span>'+
-          '<span class="palmeira">🌴</span><span class="onda chega">🌊</span></span>'+
-          '<span class="ynome">YARA</span>'+
-          '<span class="yfala">mergulhou e soltou as alternativas. Pode responder.</span>'+'<span class="ch-fim">🔓</span></div>';
-        setTimeout(function(){ const c2=document.getElementById("travaBox"); if(c2) c2.innerHTML="" },2200);
+          '<span class="cena-ilha"><span class="yara mergulha">'+G2.emo+'</span>'+
+          '<span class="palmeira">'+G2.par+'</span><span class="onda chega">'+G2.sai+'</span></span>'+
+          '<span class="ynome" style="color:'+G2.cor+'">'+G2.nome+'</span>'+
+          '<span class="yfala">'+G2.verbo+' as alternativas. Pode responder.</span>'+
+          '<span class="ch-fim">🔓</span></div>';
+        // a mensagem fica: some só o personagem, levado pela onda
+        setTimeout(function(){
+          const c2=document.getElementById("travaBox");
+          const cena=c2&&c2.querySelector(".cena-ilha");
+          if(cena) cena.innerHTML='<span class="palmeira">🌴</span>';
+        },2000);
       }
       destravarAlternativas();
     } else { travarAlternativas(); pintarTrava(q,r) }
@@ -2549,7 +3110,7 @@ function telaCheckpoint(r){
    (n1>=7?"“Bom caminho. Antes de marcar, releia o trecho de código.”":
           "“Sem pressa. Vale mais acertar poucas com atenção do que responder tudo depressa.”"))+'</div>'+
   '<div style="font-size:16px;font-weight:800;color:'+(saidasTC===0?'var(--ok)':'var(--erro)')+';margin-bottom:10px">'+
-  '👁️ Saídas da tela cheia: '+saidasTC+'</div>'+balaoPersona(P_LUA, escolheFala(FALA_PARCIAL,iTela))+'<div id="chamada"></div></div>';
+  '👁️ Saídas da tela cheia: '+saidasTC+'</div>'+balaoPersona(P_LUA, escolheFala(FALA_PARCIAL, roteiro.slice(0,iTela).filter(function(x){return x.t==="chk"}).length))+'<div id="chamada"></div></div>';
 }
 
 /* ==================== FINAL ==================== */
@@ -2699,6 +3260,8 @@ function refazerTudo(){
   if(!confirm("Você vai recomeçar da 1ª pergunta. O resultado desta rodada fica guardado para comparar no fim. Continuar?")) return;
   RODADA++;
   registro={}; tentAtual=1; MONTAGEM={}; AJ={trilha:null,pos:0,fim:false,lidas:[]};
+  LIDOS={}; EXIG_CACHE={};
+  try{ localStorage.removeItem(CHAVE+"_glos") }catch(e){}
   horaInicio=new Date();
   // recomeça da capa da 1ª aula: nome, turma e leituras já estão guardados
   iTela=roteiro.findIndex(function(x){return x.t==="capa"});
@@ -2728,10 +3291,13 @@ setInterval(function(){
 if(MODO_TESTE){ window.__auditoria=function(codigo){ return eval(codigo) } }
 ["pedirTelaCheia","voltarTelaCheia","ignorarTelaCheia","abrirLista","pular","escolherTurma",
  "checarAcordo","painel","abrirG","fecharModal","responder","render","avancar","voltarTela",
- "proxFatia","refazerTudo","refazerAula","retomar","comecarDoZero","pintarRodape","trocarAba","fecharG","pintarTrava","zerarLeituras","abrirTrilha","fimTrilha","voltarParte","nomeDigitado","atualizarChamada"].forEach(function(n){
+ "proxFatia","refazerTudo","refazerAula","retomar","comecarDoZero","abrirRetomada","reiniciarAula","reiniciarTudo","pintarRodape","trocarAba","fecharG","abrirMetodo","abrirGlosCompleto","pintarTrava","zerarLeituras","abrirTrilha","fimTrilha","voltarParte","nomeDigitado","atualizarChamada","escolherGenero"].forEach(function(n){
   try{ window[n]=eval(n) }catch(e){}
 });
 })();
+
+/* a janela de retomada abre assim que a tela 1 está desenhada */
+setTimeout(function(){ try{ abrirRetomada() }catch(e){} },300);
 </script>
 </body>
 </html>
